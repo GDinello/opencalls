@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Open call aperte</title>
-<meta name="app-version" content="2026-12-09.1">
+<title>Open calls</title>
+<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, sorted by deadline with a timeline of upcoming deadlines. Similar to a calendar of competitions and calls for scores.">
+<meta name="app-version" content="2026-12-09.2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Open call">
+<meta name="apple-mobile-web-app-title" content="Open calls">
 <meta name="theme-color" content="#12161c">
-<meta name="claude:search" content="Bacheca di open call per composizione musicale, musica elettroacustica e audiovisiva, installazioni sonore e residenze. Si filtra per categoria, compatibilità con il profilo e quota di iscrizione, e si possono nascondere le call non possibili, ordinata per scadenza con una linea del tempo delle scadenze. Simile a un calendario di bandi e concorsi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a working noticeboard, calm and exact, for one composer deciding where to apply
+/* VOICE: a working noticeboard, calm and exact, for a composer deciding where to apply
    IDEA: the festival programme leaflet: dates hang large on the left, the rest follows
    PICTURE: a deadline staff: each call a note on a five-line staff across the coming months
    COLOUR and TYPE: white ground, deep ink, one signal red for urgency; Archivo + Inter
-   LAYOUT: title and counts, staff full width, filters, then the programme list; "Non possibile" below */
+   LAYOUT: title and counts, staff full width, filters, then the programme list; "Not eligible" below */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#12161c,#e9edf2);--mut:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c34);--soft:light-dark(#f4f6f8,#171b21);--red:light-dark(#e0301e,#ff5a47);
 --c-comp:light-dark(#2457d6,#6d97ff);--c-elec:light-dark(#0b8a78,#35c9b1);--c-inst:light-dark(#c8550a,#ff9147);--c-res:light-dark(#b0215a,#f0619a);--c-stage:light-dark(#5f6672,#a9b0bb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,6 +30,8 @@ body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px;margin-bottom:6px}
 .sub{color:var(--mut);margin:10px 0 0;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;color:var(--mut);font-size:14px}
+.refresh{font:500 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:22px}
 .stat b{display:block;font:700 32px/1 Archivo,sans-serif}.stat span{color:var(--mut);font-size:14px}
 .stat.hot b{color:var(--red)}
@@ -41,16 +43,16 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px;margin-bottom:6px}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
 .chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chip:focus-visible,.refresh:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px}
 label.tg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
 label.tg input{width:20px;height:20px;accent-color:var(--red)}
 .list{list-style:none;margin:0;padding:0}
 .item{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
-.item:target,.item.flash{background:var(--soft)}
+.item.flash{background:var(--soft)}
 .when b{display:block;font:700 30px/1 Archivo,sans-serif;white-space:nowrap}
 .when span{display:block;color:var(--mut);font-size:14px;margin-top:4px;white-space:nowrap}
-.when .left{color:var(--ink);font-weight:600}.when .left.hot{color:var(--red)}
+.when .left{color:var(--ink);font-weight:600;display:inline;margin:0}.when .left.hot{color:var(--red)}
 .when em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);align-items:center}
 .cat{font-weight:600}.cat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:6px}
@@ -62,80 +64,85 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 16px;margin:0;fo
 dt{color:var(--mut)}dd{margin:0}
 .warn{margin:10px 0 0;padding:10px 14px;background:var(--soft);border-left:3px solid var(--red);font-size:15px}
 .empty{padding:40px 0;color:var(--mut)}
-.no .item{grid-template-columns:132px minmax(0,1fr)}.no .why{color:var(--red);font-weight:600;margin:4px 0 0}
+.why{color:var(--red);font-weight:600;margin:4px 0 0}
 footer{color:var(--mut);font-size:14px}
-@media(max-width:600px){.item,.no .item{grid-template-columns:1fr}.when b{font-size:26px;display:inline}.when span{display:inline;margin-left:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}.ctrl{position:static}}
+@media(max-width:600px){.item{grid-template-columns:1fr}.when b{font-size:26px;display:inline}.when span{display:inline;margin-left:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}.ctrl{position:static}}
 @media(prefers-reduced-motion:no-preference){.item.flash{transition:background .8s}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Open call aperte: composizione, multimedia, installazioni</h1>
-<p class="sub" id="sub">Ordinate per scadenza. Le scadute spariscono da sole. In alto le call compatibili con il tuo profilo, in fondo quelle non possibili con il motivo.</p>
+<h1>Open calls: composition, multimedia, installations</h1>
+<p class="sub">Sorted by deadline. Expired calls disappear on their own. Eligible calls first, then the ones that are not eligible, each with the reason.</p>
+<div class="meta"><span id="upd">Loading…</span><button class="refresh" id="rf" type="button">Refresh</button></div>
 <div class="stats" id="stats"></div>
-<div class="fig" id="fig" aria-label="Linea del tempo delle scadenze"><svg id="staff" role="img"></svg></div>
+<div class="fig" id="fig" aria-label="Timeline of deadlines"><svg id="staff" role="img"></svg></div>
 <div class="legend" id="legend"></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 <div class="ctrl" id="ctrl">
 <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-<input type="search" id="q" placeholder="Cerca titolo, ente, luogo…" aria-label="Cerca">
-<label class="tg"><input type="checkbox" id="free"> Solo gratuite</label>
-<label class="tg"><input type="checkbox" id="ver" checked> Mostra “da verificare”</label>
-<label class="tg"><input type="checkbox" id="shno" checked> Mostra “non possibili”</label>
+<input type="search" id="q" placeholder="Search title, organiser, place…" aria-label="Search">
+<label class="tg"><input type="checkbox" id="free"> Free only</label>
+<label class="tg"><input type="checkbox" id="ver" checked> Show “to check”</label>
+<label class="tg"><input type="checkbox" id="shno" checked> Show “not eligible”</label>
 </div>
-<ul class="list" id="list"><li class="empty">Caricamento delle call…</li></ul>
+<ul class="list" id="list"><li class="empty">Loading calls…</li></ul>
 <section id="nosec" style="margin-top:56px">
-<h2>Non possibile</h2>
-<p class="sub" style="margin:0 0 8px">Call aperte ma con requisiti che non corrispondono al tuo profilo.</p>
-<ul class="list no" id="nolist"></ul>
+<h2>Not eligible</h2>
+<p class="sub" style="margin:0 0 8px">Open calls whose requirements don't match.</p>
+<ul class="list" id="nolist"></ul>
 </section>
 </div></main>
-<footer class="band"><div class="wrap" id="foot">Dati raccolti dai siti ufficiali e dagli aggregatori di settore. Controlla sempre il bando ufficiale prima di candidarti.</div></footer>
+<footer class="band"><div class="wrap">Collected from official websites and specialist listings. Always check the official call before applying.</div></footer>
 <script>
 {
-const CATS={comp:"Composizione",elec:"Elettroacustica e audiovisivo",inst:"Installazioni e media art",res:"Residenze e borse",stage:"Teatro musicale, film e media"};
-const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const CATS={comp:"Composition",elec:"Electroacoustic & audiovisual",inst:"Installations & media art",res:"Residencies & grants",stage:"Music theatre, film & media"};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const parse=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
-const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+const dayKey=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());const loadDay=dayKey(t);
 const days=s=>Math.round((parse(s)-today)/864e5);
 const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
-let data=[],cat="all",store={};
+const $=id=>document.getElementById(id);
+let data=[],cat="all",store={},last="",checked=null,raw=null;
 try{store=JSON.parse(localStorage.getItem("oc-f")||"{}")}catch(e){}
-const left=n=>n===0?"oggi":n===1?"domani":`tra ${n} giorni`;
-const dateTxt=s=>{const d=parse(s);return `${d.getDate()} ${MESI[d.getMonth()]}`};
+if(store.cat&&(store.cat==="all"||CATS[store.cat]))cat=store.cat;
+for(const k of ["free","ver","shno"])if(typeof store[k]==="boolean")$(k).checked=store[k];
+const left=n=>n===0?"today":n===1?"tomorrow":`in ${n} days`;
+const dateTxt=s=>{const d=parse(s);return `${d.getDate()} ${MON[d.getMonth()]}`};
+const hm=d=>d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
 function card(c,no){
-  const n=days(c.scadenza),d=parse(c.scadenza);
-  const flag=c.stato==="verifica"?`<span class="flag">Da verificare</span>`:"";
-  const isNew=days(c.aggiunto)>-3&&!no?`<span class="flag" style="color:var(--c-elec)">Nuova</span>`:"";
+  const n=days(c.deadline),d=parse(c.deadline);
+  const flag=c.status==="check"?`<span class="flag">To check</span>`:"";
+  const isNew=!no&&c.added&&days(c.added)>-3?`<span class="flag" style="color:var(--c-elec)">New</span>`:"";
   return `<li class="item" id="c-${esc(c.id)}">
-  <div class="when"><b>${dateTxt(c.scadenza)}</b><span>${d.getFullYear()} · <span class="left ${n<=14?"hot":""}" style="display:inline;margin:0">${left(n)}</span></span>${c.scadenzaNota?`<em>${esc(c.scadenzaNota)}</em>`:""}</div>
-  <div><div class="tags"><span class="cat" style="color:var(--c-${esc(c.cat)})">${esc(CATS[c.cat]||c.cat)}</span><span>${esc(c.tipo)}</span><span>${esc(c.luogo)}</span>${flag}${isNew}</div>
-  <h3><a href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${esc(c.titolo)} ↗</a></h3>
-  <p class="org">${esc(c.ente)}</p>
-  ${no?`<p class="why">${esc(c.motivo)}</p><dl style="margin-top:8px"><dt>Requisiti</dt><dd>${esc(c.requisiti)}</dd></dl>`:
-  `<dl><dt>Premio / compenso</dt><dd>${esc(c.premio)}</dd><dt>Quota</dt><dd>${esc(c.quota)}</dd><dt>Requisiti</dt><dd>${esc(c.requisiti)}</dd></dl>
-  ${c.stato==="verifica"&&c.motivo?`<p class="warn">${esc(c.motivo)}</p>`:""}${c.nota?`<p class="warn" style="border-color:var(--line)">${esc(c.nota)}</p>`:""}`}
+  <div class="when"><b>${dateTxt(c.deadline)}</b><span>${d.getFullYear()} · <span class="left ${n<=14?"hot":""}">${left(n)}</span></span>${c.deadlineNote?`<em>${esc(c.deadlineNote)}</em>`:""}</div>
+  <div><div class="tags"><span class="cat" style="color:var(--c-${esc(c.cat)})">${esc(CATS[c.cat]||c.cat)}</span><span>${esc(c.type)}</span><span>${esc(c.place)}</span>${flag}${isNew}</div>
+  <h3><a href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${esc(c.title)} ↗</a></h3>
+  <p class="org">${esc(c.org)}</p>
+  ${no?`<p class="why">${esc(c.reason)}</p><dl style="margin-top:8px"><dt>Eligibility</dt><dd>${esc(c.eligibility)}</dd></dl>`:
+  `<dl><dt>Award / fee paid</dt><dd>${esc(c.award)}</dd><dt>Entry fee</dt><dd>${esc(c.fee)}</dd><dt>Eligibility</dt><dd>${esc(c.eligibility)}</dd></dl>
+  ${c.status==="check"&&c.reason?`<p class="warn">${esc(c.reason)}</p>`:""}${c.note?`<p class="warn" style="border-color:var(--line)">${esc(c.note)}</p>`:""}`}
   </div></li>`;
 }
-const isFree=c=>/gratuit/i.test(c.quota||"")&&!/registrazione/i.test(c.quota||"");
+const isFree=c=>/^free\b/i.test(c.fee||"")&&!/registration/i.test(c.fee||"");
 function visible(){
-  const q=document.getElementById("q").value.trim().toLowerCase();
-  const free=document.getElementById("free").checked,ver=document.getElementById("ver").checked;
-  return data.filter(c=>c.stato!=="no"&&(cat==="all"||c.cat===cat)&&(ver||c.stato!=="verifica")&&(!free||isFree(c))&&(!q||[c.titolo,c.ente,c.luogo,c.tipo,c.requisiti].join(" ").toLowerCase().includes(q)));
+  const q=$("q").value.trim().toLowerCase(),free=$("free").checked,ver=$("ver").checked;
+  return data.filter(c=>c.status!=="no"&&(cat==="all"||c.cat===cat)&&(ver||c.status!=="check")&&(!free||isFree(c))&&(!q||[c.title,c.org,c.place,c.type,c.eligibility].join(" ").toLowerCase().includes(q)));
 }
 function render(){
   const v=visible();
-  document.getElementById("list").innerHTML=v.length?v.map(c=>card(c,false)).join(""):`<li class="empty">Nessuna call con questi filtri.</li>`;
-  const no=data.filter(c=>c.stato==="no");
-  document.getElementById("nolist").innerHTML=no.length?no.map(c=>card(c,true)).join(""):`<li class="empty">Nessuna.</li>`;
+  $("list").innerHTML=v.length?v.map(c=>card(c,false)).join(""):`<li class="empty">No calls match these filters.</li>`;
+  const no=data.filter(c=>c.status==="no");
+  $("nolist").innerHTML=no.length?no.map(c=>card(c,true)).join(""):`<li class="empty">None.</li>`;
+  $("nosec").hidden=!$("shno").checked;
   document.querySelectorAll("#cats .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
-  document.getElementById("nosec").hidden=!document.getElementById("shno").checked;
   draw();
-  try{localStorage.setItem("oc-f",JSON.stringify({cat,free:document.getElementById("free").checked,ver:document.getElementById("ver").checked,shno:document.getElementById("shno").checked}))}catch(e){}
+  try{localStorage.setItem("oc-f",JSON.stringify({cat,free:$("free").checked,ver:$("ver").checked,shno:$("shno").checked}))}catch(e){}
 }
-const s=document.getElementById("staff");
+const s=$("staff");
 function draw(){
   const W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const v=visible();const pad=W<520?14:28,top=36,gap=(H-top-30)/4;
@@ -143,45 +150,58 @@ function draw(){
   const span=end-today,x=d=>pad+(Math.min(d,end)-today)/span*(W-2*pad);
   let g="";for(let i=0;i<5;i++)g+=`<line x1="0" x2="${W}" y1="${top+i*gap}" y2="${top+i*gap}" stroke="var(--line)"/>`;
   const m=new Date(today.getFullYear(),today.getMonth()+1,1);
-  for(;m<end;m.setMonth(m.getMonth()+1)){const X=x(m);g+=`<line x1="${X}" x2="${X}" y1="${top}" y2="${top+4*gap}" stroke="var(--line)" stroke-width="2"/><text x="${X+5}" y="${H-10}" font-size="13" fill="var(--mut)">${MESI[m.getMonth()]}${m.getMonth()===0?" "+m.getFullYear():""}</text>`}
-  g+=`<line x1="${pad}" x2="${pad}" y1="${top-14}" y2="${top+4*gap}" stroke="var(--red)" stroke-width="2"/><text x="${pad+5}" y="${top-18}" font-size="13" fill="var(--red)" font-weight="600">oggi</text>`;
+  for(;m<end;m.setMonth(m.getMonth()+1)){const X=x(m);g+=`<line x1="${X}" x2="${X}" y1="${top}" y2="${top+4*gap}" stroke="var(--line)" stroke-width="2"/><text x="${X+5}" y="${H-10}" font-size="13" fill="var(--mut)">${MON[m.getMonth()]}${m.getMonth()===0?" "+m.getFullYear():""}</text>`}
+  g+=`<line x1="${pad}" x2="${pad}" y1="${top-14}" y2="${top+4*gap}" stroke="var(--red)" stroke-width="2"/><text x="${pad+5}" y="${top-18}" font-size="13" fill="var(--red)" font-weight="600">today</text>`;
   const bins={};const r=W<520?6:8;
-  v.forEach(c=>{const X=x(parse(c.scadenza));const k=Math.round(X/(r*2.2));const i=bins[k]=(bins[k]??-1)+1;const Y=top+4*gap-r-2-i*(r*2+3);
-    g+=`<g class="note" tabindex="0" data-id="${esc(c.id)}"><title>${esc(dateTxt(c.scadenza))}: ${esc(c.titolo)}</title><line x1="${X+r-1}" x2="${X+r-1}" y1="${Y}" y2="${Y-r*3}" stroke="var(--c-${esc(c.cat)})" stroke-width="1.5"/><circle cx="${X}" cy="${Y}" r="${r}" fill="var(--c-${esc(c.cat)})"/></g>`});
+  v.forEach(c=>{const X=x(parse(c.deadline));const k=Math.round(X/(r*2.2));const i=bins[k]=(bins[k]??-1)+1;const Y=top+4*gap-r-2-i*(r*2+3);
+    g+=`<g class="note" tabindex="0" data-id="${esc(c.id)}"><title>${esc(dateTxt(c.deadline))}: ${esc(c.title)}</title><line x1="${X+r-1}" x2="${X+r-1}" y1="${Y}" y2="${Y-r*3}" stroke="var(--c-${esc(c.cat)})" stroke-width="1.5"/><circle cx="${X}" cy="${Y}" r="${r}" fill="var(--c-${esc(c.cat)})"/></g>`});
   s.innerHTML=g;
 }
 const ro=new ResizeObserver(draw);ro.observe(s);
 function jump(id){const el=document.getElementById("c-"+id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
 s.addEventListener("click",e=>{const n=e.target.closest(".note");if(n)jump(n.dataset.id)});
 s.addEventListener("keydown",e=>{const n=e.target.closest(".note");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();jump(n.dataset.id)}});
-document.getElementById("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;render()}});
-["q","free","ver","shno"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-let last="";
-function load(){return fetch("calls.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(txt=>{if(txt===last)return;last=txt;const j=JSON.parse(txt);
-  data=(j.calls||[]).filter(c=>days(c.scadenza)>=0).sort((a,b)=>a.scadenza.localeCompare(b.scadenza)||a.titolo.localeCompare(b.titolo));
-  if(store.cat&&(store.cat==="all"||CATS[store.cat]))cat=store.cat;
-  if(typeof store.free==="boolean")document.getElementById("free").checked=store.free;
-  if(typeof store.ver==="boolean")document.getElementById("ver").checked=store.ver;
-  if(typeof store.shno==="boolean")document.getElementById("shno").checked=store.shno;
-  document.getElementById("cats").innerHTML=`<button class="chip" data-c="all">Tutte</button>`+Object.entries(CATS).map(([k,l])=>`<button class="chip" data-c="${k}">${esc(l)}</button>`).join("");
-  document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,l])=>`<span><i style="background:var(--c-${k})"></i>${esc(l)}</span>`).join("");
-  const ok=data.filter(c=>c.stato!=="no");
-  const soon=ok.filter(c=>days(c.scadenza)<=31).length;
-  document.getElementById("stats").innerHTML=`<div class="stat"><b>${ok.filter(c=>c.stato==="ok").length}</b><span>compatibili</span></div><div class="stat"><b>${ok.filter(c=>c.stato==="verifica").length}</b><span>da verificare</span></div><div class="stat hot"><b>${soon}</b><span>scadono entro 31 giorni</span></div><div class="stat"><b>${data.length-ok.length}</b><span>non possibili</span></div>`;
-  const a=parse(j.aggiornato);
-  document.getElementById("sub").textContent=`Aggiornata il ${a.getDate()} ${MESI[a.getMonth()]} ${a.getFullYear()} · profilo: ${j.profilo||""}. Ordinate per scadenza, le scadute spariscono da sole.`;
-  render();
-  if(location.hash.startsWith("#c-"))jump(location.hash.slice(3));
-}).catch(()=>{if(!last)document.getElementById("list").innerHTML=`<li class="empty">Non riesco a caricare i dati delle call. Controlla la connessione e riapri l'app.</li>`})}
-load();
-const myVer=document.querySelector('meta[name=app-version]').content;
-async function checkUpdate(){
-  try{const h=await (await fetch("./?t="+Date.now(),{cache:"no-store"})).text();const m=h.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==myVer){location.reload();return}}catch(e){}
-  load();
+$("cats").innerHTML=`<button class="chip" data-c="all">All</button>`+Object.entries(CATS).map(([k,l])=>`<button class="chip" data-c="${k}">${esc(l)}</button>`).join("");
+$("legend").innerHTML=Object.entries(CATS).map(([k,l])=>`<span><i style="background:var(--c-${k})"></i>${esc(l)}</span>`).join("");
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;render()}});
+["q","free","ver","shno"].forEach(id=>$(id).addEventListener("input",render));
+function showMeta(){
+  if(!raw)return;const a=parse(raw.updated);
+  $("upd").textContent=`List updated ${a.getDate()} ${MON[a.getMonth()]} ${a.getFullYear()}`+(checked?` · checked ${hm(checked)}`:"");
 }
+function apply(j){
+  raw=j;
+  data=(j.calls||[]).filter(c=>days(c.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline)||a.title.localeCompare(b.title));
+  const ok=data.filter(c=>c.status!=="no");
+  $("stats").innerHTML=`<div class="stat"><b>${ok.filter(c=>c.status==="ok").length}</b><span>eligible</span></div><div class="stat"><b>${ok.filter(c=>c.status==="check").length}</b><span>to check</span></div><div class="stat hot"><b>${ok.filter(c=>days(c.deadline)<=31).length}</b><span>closing within 31 days</span></div><div class="stat"><b>${data.length-ok.length}</b><span>not eligible</span></div>`;
+  render();
+}
+function load(){
+  return fetch("calls.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(txt=>{
+    checked=new Date();
+    if(txt!==last){last=txt;apply(JSON.parse(txt))}
+    showMeta();
+  }).catch(()=>{if(!last)$("list").innerHTML=`<li class="empty">Can't load the calls. Check your connection and reopen the app.</li>`;else{showMeta();$("upd").textContent+=" · offline"}});
+}
+const myVer=document.querySelector('meta[name=app-version]').content;
+let busy=false,lastCheck=0;
+async function checkUpdate(force){
+  if(busy||(!force&&Date.now()-lastCheck<20000))return;busy=true;lastCheck=Date.now();
+  try{
+    // A new day: reload the whole app so countdowns and expired calls are right
+    if(dayKey(new Date())!==loadDay){location.reload();return}
+    try{const h=await (await fetch("./?t="+Date.now(),{cache:"no-store"})).text();const m=h.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==myVer){location.reload();return}}catch(e){}
+    await load();
+  }finally{busy=false}
+}
+$("rf").addEventListener("click",()=>checkUpdate(true));
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
-window.addEventListener("pageshow",e=>{if(e.persisted)checkUpdate()});
-if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}
+window.addEventListener("pageshow",e=>{if(e.persisted)checkUpdate(true)});
+window.addEventListener("focus",()=>checkUpdate());
+window.addEventListener("online",()=>checkUpdate(true));
+setInterval(()=>{if(document.visibilityState==="visible")checkUpdate()},30*60*1000);
+load().then(()=>{if(location.hash.startsWith("#c-"))jump(location.hash.slice(3))});
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>

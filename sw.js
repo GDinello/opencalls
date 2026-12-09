@@ -1,5 +1,5 @@
 // Network-first: online the app always shows the latest version; offline it shows the last one saved.
-const CACHE = "open-calls-v1";
+const CACHE = "open-calls-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);

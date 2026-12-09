@@ -1,9 +1,9 @@
-# Open call aperte
+# Open calls
 
-Piccola web app con le open call per composizione, composizione multimediale e installazioni, aggiornata ogni giorno.
+A small web app listing open calls for composition, multimedia composition and installations, updated daily.
 
-- `calls.json`: i dati. Ogni giorno si aggiorna solo questo file.
-- `index.html`: la pagina. Se cambia, alzare `app-version` nel `<meta>` così l'app sul telefono si ricarica da sola.
-- `sw.js`: service worker "prima la rete": online mostra sempre l'ultima versione, offline l'ultima salvata.
+- `calls.json`: the data. Daily updates only change this file.
+- `index.html`: the page. If it changes, bump `app-version` in its `<meta>` so the installed app reloads itself.
+- `sw.js`: network-first service worker. Online it always shows the latest version; offline it shows the last saved one.
 
-Campi di `calls.json`: `stato` è `ok` (compatibile), `verifica` (da verificare, con `motivo`) o `no` (non possibile, con `motivo`). `scadenza` è in formato `AAAA-MM-GG`; le call scadute spariscono da sole.
+`calls.json` fields: `status` is `ok` (eligible), `check` (to check, with `reason`) or `no` (not eligible, with `reason`). `deadline` is `YYYY-MM-DD`; expired calls are hidden automatically.

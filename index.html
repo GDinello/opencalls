@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open calls</title>
-<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, sorted by deadline with a timeline of upcoming deadlines. Similar to a calendar of competitions and calls for scores.">
-<meta name="app-version" content="2026-12-09.2">
+<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
+<meta name="app-version" content="2026-12-09.3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -18,9 +18,9 @@
 <style>
 /* VOICE: a working noticeboard, calm and exact, for a composer deciding where to apply
    IDEA: the festival programme leaflet: dates hang large on the left, the rest follows
-   PICTURE: a deadline staff: each call a note on a five-line staff across the coming months
+   PICTURE: the list itself: big hanging dates, each call opening into a details table
    COLOUR and TYPE: white ground, deep ink, one signal red for urgency; Archivo + Inter
-   LAYOUT: title and counts, staff full width, filters, then the programme list; "Not eligible" below */
+   LAYOUT: title and counts, filters, then the programme list; "Not eligible" below */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#12161c,#e9edf2);--mut:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c34);--soft:light-dark(#f4f6f8,#171b21);--red:light-dark(#e0301e,#ff5a47);
 --c-comp:light-dark(#2457d6,#6d97ff);--c-elec:light-dark(#0b8a78,#35c9b1);--c-inst:light-dark(#c8550a,#ff9147);--c-res:light-dark(#b0215a,#f0619a);--c-stage:light-dark(#5f6672,#a9b0bb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,11 +35,6 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px;margin-bottom:6px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:22px}
 .stat b{display:block;font:700 32px/1 Archivo,sans-serif}.stat span{color:var(--mut);font-size:14px}
 .stat.hot b{color:var(--red)}
-.fig{position:relative;height:230px;margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig .note{cursor:pointer}.fig .note:focus{outline:none}.fig .note:hover circle,.fig .note:focus circle{stroke:var(--ink);stroke-width:2}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
 .chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -66,7 +61,16 @@ dt{color:var(--mut)}dd{margin:0}
 .empty{padding:40px 0;color:var(--mut)}
 .why{color:var(--red);font-weight:600;margin:4px 0 0}
 footer{color:var(--mut);font-size:14px}
-@media(max-width:600px){.item{grid-template-columns:1fr}.when b{font-size:26px;display:inline}.when span{display:inline;margin-left:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}.ctrl{position:static}}
+details.dt{margin-top:12px;border:1px solid var(--line);border-radius:10px}
+details.dt summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px;list-style:none}
+details.dt summary::-webkit-details-marker{display:none}
+details.dt summary::before{content:"▸";margin-right:8px;transition:transform .15s}
+details.dt[open] summary::before{transform:rotate(90deg)}
+details.dt summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:10px}
+.dtab{width:100%;border-collapse:collapse;font-size:15px}
+.dtab th{text-align:start;vertical-align:top;font-weight:500;color:var(--mut);width:11em;padding:10px 14px;border-top:1px solid var(--line)}
+.dtab td{vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.dtab th,.dtab td{display:block;width:auto}.dtab td{border-top:0;padding-top:0}.item{grid-template-columns:1fr}.when b{font-size:26px;display:inline}.when span{display:inline;margin-left:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}.ctrl{position:static}}
 @media(prefers-reduced-motion:no-preference){.item.flash{transition:background .8s}}
 </style>
 </head>
@@ -76,8 +80,6 @@ footer{color:var(--mut);font-size:14px}
 <p class="sub">Sorted by deadline. Expired calls disappear on their own. Eligible calls first, then the ones that are not eligible, each with the reason.</p>
 <div class="meta"><span id="upd">Loading…</span><button class="refresh" id="rf" type="button">Refresh</button></div>
 <div class="stats" id="stats"></div>
-<div class="fig" id="fig" aria-label="Timeline of deadlines"><svg id="staff" role="img"></svg></div>
-<div class="legend" id="legend"></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 <div class="ctrl" id="ctrl">
@@ -124,8 +126,12 @@ function card(c,no){
   <p class="org">${esc(c.org)}</p>
   ${no?`<p class="why">${esc(c.reason)}</p><dl style="margin-top:8px"><dt>Eligibility</dt><dd>${esc(c.eligibility)}</dd></dl>`:
   `<dl><dt>Award / fee paid</dt><dd>${esc(c.award)}</dd><dt>Entry fee</dt><dd>${esc(c.fee)}</dd><dt>Eligibility</dt><dd>${esc(c.eligibility)}</dd></dl>
-  ${c.status==="check"&&c.reason?`<p class="warn">${esc(c.reason)}</p>`:""}${c.note?`<p class="warn" style="border-color:var(--line)">${esc(c.note)}</p>`:""}`}
+  ${c.status==="check"&&c.reason?`<p class="warn">${esc(c.reason)}</p>`:""}${c.note?`<p class="warn" style="border-color:var(--line)">${esc(c.note)}</p>`:""}${dtab(c)}`}
   </div></li>`;
+}
+function dtab(c){
+  const rows=[["Deadline",dateTxt(c.deadline)+" "+parse(c.deadline).getFullYear()+(c.deadlineNote?" · "+c.deadlineNote:"")],...Object.entries(c.details||{}),["Award / fee paid",c.award],["Entry fee",c.fee],["Eligibility",c.eligibility],["Official call",c.link]];
+  return `<details class="dt"><summary>Details</summary><table class="dtab"><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${k==="Official call"?`<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener">${esc(String(v).replace(/^https:\/\//,""))}</a>`:esc(v)}</td></tr>`).join("")}</tbody></table></details>`;
 }
 const isFree=c=>/^free\b/i.test(c.fee||"")&&!/registration/i.test(c.fee||"");
 function visible(){
@@ -139,30 +145,10 @@ function render(){
   $("nolist").innerHTML=no.length?no.map(c=>card(c,true)).join(""):`<li class="empty">None.</li>`;
   $("nosec").hidden=!$("shno").checked;
   document.querySelectorAll("#cats .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
-  draw();
   try{localStorage.setItem("oc-f",JSON.stringify({cat,free:$("free").checked,ver:$("ver").checked,shno:$("shno").checked}))}catch(e){}
 }
-const s=$("staff");
-function draw(){
-  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
-  const v=visible();const pad=W<520?14:28,top=36,gap=(H-top-30)/4;
-  const end=new Date(today);end.setMonth(end.getMonth()+8);
-  const span=end-today,x=d=>pad+(Math.min(d,end)-today)/span*(W-2*pad);
-  let g="";for(let i=0;i<5;i++)g+=`<line x1="0" x2="${W}" y1="${top+i*gap}" y2="${top+i*gap}" stroke="var(--line)"/>`;
-  const m=new Date(today.getFullYear(),today.getMonth()+1,1);
-  for(;m<end;m.setMonth(m.getMonth()+1)){const X=x(m);g+=`<line x1="${X}" x2="${X}" y1="${top}" y2="${top+4*gap}" stroke="var(--line)" stroke-width="2"/><text x="${X+5}" y="${H-10}" font-size="13" fill="var(--mut)">${MON[m.getMonth()]}${m.getMonth()===0?" "+m.getFullYear():""}</text>`}
-  g+=`<line x1="${pad}" x2="${pad}" y1="${top-14}" y2="${top+4*gap}" stroke="var(--red)" stroke-width="2"/><text x="${pad+5}" y="${top-18}" font-size="13" fill="var(--red)" font-weight="600">today</text>`;
-  const bins={};const r=W<520?6:8;
-  v.forEach(c=>{const X=x(parse(c.deadline));const k=Math.round(X/(r*2.2));const i=bins[k]=(bins[k]??-1)+1;const Y=top+4*gap-r-2-i*(r*2+3);
-    g+=`<g class="note" tabindex="0" data-id="${esc(c.id)}"><title>${esc(dateTxt(c.deadline))}: ${esc(c.title)}</title><line x1="${X+r-1}" x2="${X+r-1}" y1="${Y}" y2="${Y-r*3}" stroke="var(--c-${esc(c.cat)})" stroke-width="1.5"/><circle cx="${X}" cy="${Y}" r="${r}" fill="var(--c-${esc(c.cat)})"/></g>`});
-  s.innerHTML=g;
-}
-const ro=new ResizeObserver(draw);ro.observe(s);
 function jump(id){const el=document.getElementById("c-"+id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-s.addEventListener("click",e=>{const n=e.target.closest(".note");if(n)jump(n.dataset.id)});
-s.addEventListener("keydown",e=>{const n=e.target.closest(".note");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();jump(n.dataset.id)}});
 $("cats").innerHTML=`<button class="chip" data-c="all">All</button>`+Object.entries(CATS).map(([k,l])=>`<button class="chip" data-c="${k}">${esc(l)}</button>`).join("");
-$("legend").innerHTML=Object.entries(CATS).map(([k,l])=>`<span><i style="background:var(--c-${k})"></i>${esc(l)}</span>`).join("");
 $("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;render()}});
 ["q","free","ver","shno"].forEach(id=>$(id).addEventListener("input",render));
 function showMeta(){

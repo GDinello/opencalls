@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open calls</title>
-<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
-<meta name="app-version" content="2026-12-09.3">
+<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, star favourites that stay saved on the device, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
+<meta name="app-version" content="2026-12-09.4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -52,7 +52,9 @@ label.tg input{width:20px;height:20px;accent-color:var(--red)}
 .tags{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);align-items:center}
 .cat{font-weight:600}.cat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:6px}
 .flag{font-weight:600;color:var(--red)}
-.item h3{font:600 19px/1.3 Inter,sans-serif;margin:6px 0 2px}
+.item h3{font:600 19px/1.3 Inter,sans-serif;margin:6px 0 2px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.star{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border:0;background:none;color:var(--mut);font-size:24px;line-height:1;cursor:pointer;border-radius:22px}
+.star[aria-pressed=true]{color:var(--red)}.star:focus-visible{outline:2px solid var(--red)}
 .item h3 a{color:inherit;text-decoration:none}.item h3 a:hover{text-decoration:underline}
 .org{color:var(--mut);margin:0 0 10px;font-size:15px}
 dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 16px;margin:0;font-size:15px}
@@ -85,6 +87,7 @@ details.dt summary:focus-visible{outline:2px solid var(--red);outline-offset:2px
 <div class="ctrl" id="ctrl">
 <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 <input type="search" id="q" placeholder="Search title, organiser, place…" aria-label="Search">
+<label class="tg"><input type="checkbox" id="favonly"> ★ Favourites only</label>
 <label class="tg"><input type="checkbox" id="free"> Free only</label>
 <label class="tg"><input type="checkbox" id="ver" checked> Show “to check”</label>
 <label class="tg"><input type="checkbox" id="shno" checked> Show “not eligible”</label>
@@ -108,10 +111,12 @@ const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate()
 const days=s=>Math.round((parse(s)-today)/864e5);
 const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
 const $=id=>document.getElementById(id);
-let data=[],cat="all",store={},last="",checked=null,raw=null;
+let data=[],cat="all",store={},last="",checked=null,raw=null,fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem("oc-fav")||"[]"))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("oc-fav",JSON.stringify([...fav]))}catch(e){}};
 try{store=JSON.parse(localStorage.getItem("oc-f")||"{}")}catch(e){}
 if(store.cat&&(store.cat==="all"||CATS[store.cat]))cat=store.cat;
-for(const k of ["free","ver","shno"])if(typeof store[k]==="boolean")$(k).checked=store[k];
+for(const k of ["free","ver","shno","favonly"])if(typeof store[k]==="boolean")$(k).checked=store[k];
 const left=n=>n===0?"today":n===1?"tomorrow":`in ${n} days`;
 const dateTxt=s=>{const d=parse(s);return `${d.getDate()} ${MON[d.getMonth()]}`};
 const hm=d=>d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
@@ -122,7 +127,7 @@ function card(c,no){
   return `<li class="item" id="c-${esc(c.id)}">
   <div class="when"><b>${dateTxt(c.deadline)}</b><span>${d.getFullYear()} · <span class="left ${n<=14?"hot":""}">${left(n)}</span></span>${c.deadlineNote?`<em>${esc(c.deadlineNote)}</em>`:""}</div>
   <div><div class="tags"><span class="cat" style="color:var(--c-${esc(c.cat)})">${esc(CATS[c.cat]||c.cat)}</span><span>${esc(c.type)}</span><span>${esc(c.place)}</span>${flag}${isNew}</div>
-  <h3><a href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${esc(c.title)} ↗</a></h3>
+  <h3><a href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${esc(c.title)} ↗</a>${no?"":`<button class="star" type="button" data-fav="${esc(c.id)}" aria-pressed="${fav.has(c.id)}" aria-label="Favourite" title="Favourite">${fav.has(c.id)?"★":"☆"}</button>`}</h3>
   <p class="org">${esc(c.org)}</p>
   ${no?`<p class="why">${esc(c.reason)}</p><dl style="margin-top:8px"><dt>Eligibility</dt><dd>${esc(c.eligibility)}</dd></dl>`:
   `<dl><dt>Award / fee paid</dt><dd>${esc(c.award)}</dd><dt>Entry fee</dt><dd>${esc(c.fee)}</dd><dt>Eligibility</dt><dd>${esc(c.eligibility)}</dd></dl>
@@ -135,22 +140,25 @@ function dtab(c){
 }
 const isFree=c=>/^free\b/i.test(c.fee||"")&&!/registration/i.test(c.fee||"");
 function visible(){
-  const q=$("q").value.trim().toLowerCase(),free=$("free").checked,ver=$("ver").checked;
-  return data.filter(c=>c.status!=="no"&&(cat==="all"||c.cat===cat)&&(ver||c.status!=="check")&&(!free||isFree(c))&&(!q||[c.title,c.org,c.place,c.type,c.eligibility].join(" ").toLowerCase().includes(q)));
+  const q=$("q").value.trim().toLowerCase(),free=$("free").checked,ver=$("ver").checked,fo=$("favonly").checked;
+  return data.filter(c=>c.status!=="no"&&(!fo||fav.has(c.id))&&(cat==="all"||c.cat===cat)&&(ver||c.status!=="check")&&(!free||isFree(c))&&(!q||[c.title,c.org,c.place,c.type,c.eligibility].join(" ").toLowerCase().includes(q)));
 }
 function render(){
   const v=visible();
-  $("list").innerHTML=v.length?v.map(c=>card(c,false)).join(""):`<li class="empty">No calls match these filters.</li>`;
+  $("list").innerHTML=v.length?v.map(c=>card(c,false)).join(""):`<li class="empty">${$("favonly").checked&&!fav.size?"No favourites yet. Tap ☆ on a call to save it.":"No calls match these filters."}</li>`;
+  const fs=$("favstat");if(fs)fs.textContent=data.filter(c=>c.status!=="no"&&fav.has(c.id)).length;
   const no=data.filter(c=>c.status==="no");
   $("nolist").innerHTML=no.length?no.map(c=>card(c,true)).join(""):`<li class="empty">None.</li>`;
   $("nosec").hidden=!$("shno").checked;
   document.querySelectorAll("#cats .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
-  try{localStorage.setItem("oc-f",JSON.stringify({cat,free:$("free").checked,ver:$("ver").checked,shno:$("shno").checked}))}catch(e){}
+  try{localStorage.setItem("oc-f",JSON.stringify({cat,favonly:$("favonly").checked,free:$("free").checked,ver:$("ver").checked,shno:$("shno").checked}))}catch(e){}
 }
 function jump(id){const el=document.getElementById("c-"+id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
 $("cats").innerHTML=`<button class="chip" data-c="all">All</button>`+Object.entries(CATS).map(([k,l])=>`<button class="chip" data-c="${k}">${esc(l)}</button>`).join("");
 $("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;render()}});
-["q","free","ver","shno"].forEach(id=>$(id).addEventListener("input",render));
+["q","free","ver","shno","favonly"].forEach(id=>$(id).addEventListener("input",render));
+$("list").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);saveFav();
+  if($("favonly").checked)render();else{b.setAttribute("aria-pressed",fav.has(id));b.textContent=fav.has(id)?"★":"☆";const fs=$("favstat");if(fs)fs.textContent=data.filter(c=>c.status!=="no"&&fav.has(c.id)).length}});
 function showMeta(){
   if(!raw)return;const a=parse(raw.updated);
   $("upd").textContent=`List updated ${a.getDate()} ${MON[a.getMonth()]} ${a.getFullYear()}`+(checked?` · checked ${hm(checked)}`:"");
@@ -159,7 +167,7 @@ function apply(j){
   raw=j;
   data=(j.calls||[]).filter(c=>days(c.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline)||a.title.localeCompare(b.title));
   const ok=data.filter(c=>c.status!=="no");
-  $("stats").innerHTML=`<div class="stat"><b>${ok.filter(c=>c.status==="ok").length}</b><span>eligible</span></div><div class="stat"><b>${ok.filter(c=>c.status==="check").length}</b><span>to check</span></div><div class="stat hot"><b>${ok.filter(c=>days(c.deadline)<=31).length}</b><span>closing within 31 days</span></div><div class="stat"><b>${data.length-ok.length}</b><span>not eligible</span></div>`;
+  $("stats").innerHTML=`<div class="stat"><b>${ok.filter(c=>c.status==="ok").length}</b><span>eligible</span></div><div class="stat"><b>${ok.filter(c=>c.status==="check").length}</b><span>to check</span></div><div class="stat hot"><b>${ok.filter(c=>days(c.deadline)<=31).length}</b><span>closing within 31 days</span></div><div class="stat"><b id="favstat">0</b><span>favourites</span></div><div class="stat"><b>${data.length-ok.length}</b><span>not eligible</span></div>`;
   render();
 }
 function load(){

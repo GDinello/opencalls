@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open calls</title>
 <meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, star favourites that stay saved on the device, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
-<meta name="app-version" content="2026-12-09.4">
+<meta name="app-version" content="2026-12-11.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -72,6 +72,17 @@ details.dt summary:focus-visible{outline:2px solid var(--red);outline-offset:2px
 .dtab{width:100%;border-collapse:collapse;font-size:15px}
 .dtab th{text-align:start;vertical-align:top;font-weight:500;color:var(--mut);width:11em;padding:10px 14px;border-top:1px solid var(--line)}
 .dtab td{vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}
+dialog.nt{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:14px;padding:0;background:var(--bg);color:var(--ink)}
+dialog.nt::backdrop{background:rgba(0,0,0,.45)}
+.nt-in{padding:22px 22px 18px}.nt h2{font-size:24px}
+.nt h3{font:600 16px Inter,sans-serif;margin:20px 0 4px}
+.nt p{margin:6px 0;font-size:15px}.nt .mut{color:var(--mut);font-size:14px}
+.nt select{font:15px Inter,sans-serif;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 8px;margin-left:30px}
+.nt .row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.nt .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.nt .msg{padding:10px 14px;background:var(--soft);border-left:3px solid var(--red);font-size:14px}
+.nt ul{margin:6px 0;padding-left:20px;font-size:15px}.nt code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+.nt fieldset{border:0;padding:0;margin:0}.nt fieldset:disabled{opacity:.5}
 @media(max-width:600px){.dtab th,.dtab td{display:block;width:auto}.dtab td{border-top:0;padding-top:0}.item{grid-template-columns:1fr}.when b{font-size:26px;display:inline}.when span{display:inline;margin-left:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}.ctrl{position:static}}
 @media(prefers-reduced-motion:no-preference){.item.flash{transition:background .8s}}
 </style>
@@ -80,7 +91,7 @@ details.dt summary:focus-visible{outline:2px solid var(--red);outline-offset:2px
 <header class="band"><div class="wrap">
 <h1>Open calls: composition, multimedia, installations</h1>
 <p class="sub">Sorted by deadline. Expired calls disappear on their own. Eligible calls first, then the ones that are not eligible, each with the reason.</p>
-<div class="meta"><span id="upd">Loading…</span><button class="refresh" id="rf" type="button">Refresh</button></div>
+<div class="meta"><span id="upd">Loading…</span><button class="refresh" id="rf" type="button">Refresh</button><button class="refresh" id="ntb" type="button" aria-haspopup="dialog">🔔 Notifications</button></div>
 <div class="stats" id="stats"></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
@@ -99,6 +110,24 @@ details.dt summary:focus-visible{outline:2px solid var(--red);outline-offset:2px
 <ul class="list" id="nolist"></ul>
 </section>
 </div></main>
+<dialog class="nt" id="nt" aria-labelledby="nt-h"><div class="nt-in">
+<h2 id="nt-h">Notifications</h2>
+<p class="mut">Choose what you want to hear about. Your choices stay on this device; nothing is sent to anyone.</p>
+<p class="msg" id="nt-msg" hidden></p>
+<label class="tg"><input type="checkbox" id="nt-on"> <b>Turn on notifications on this device</b></label>
+<fieldset id="nt-set">
+<label class="tg"><input type="checkbox" id="nt-dl" checked> Deadlines coming up (7 days and 1 day before)</label>
+<div class="row"><select id="nt-dls" aria-label="Which deadlines"><option value="fav">Only my favourites ★</option><option value="all">All eligible calls</option></select></div>
+<label class="tg"><input type="checkbox" id="nt-new" checked> New calls added to the list</label>
+<label class="tg"><input type="checkbox" id="nt-ex"> Calls that have closed</label>
+<div class="row"><select id="nt-exs" aria-label="Which closed calls"><option value="fav">Only my favourites ★</option><option value="all">All eligible calls</option></select></div>
+</fieldset>
+<p class="mut" id="nt-how">The app checks for news each time you open it. On Android and on computers with the app installed, it also checks about once a day in the background.</p>
+<div class="acts"><button class="refresh" id="nt-test" type="button">Send a test</button><button class="refresh" id="nt-x" type="button">Done</button></div>
+<h3>Alerts even when the app is closed</h3>
+<p class="mut">For reliable alerts on any phone, use the free <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy</a> app (Android, iPhone or browser, no account) and subscribe to the topics you want. These cover all eligible calls, not your favourites.</p>
+<ul id="nt-topics"></ul>
+</div></dialog>
 <footer class="band"><div class="wrap">Collected from official websites and specialist listings. Always check the official call before applying.</div></footer>
 <script>
 {
@@ -113,7 +142,56 @@ const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
 const $=id=>document.getElementById(id);
 let data=[],cat="all",store={},last="",checked=null,raw=null,fav=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem("oc-fav")||"[]"))}catch(e){}
-const saveFav=()=>{try{localStorage.setItem("oc-fav",JSON.stringify([...fav]))}catch(e){}};
+const saveFav=()=>{try{localStorage.setItem("oc-fav",JSON.stringify([...fav]))}catch(e){};syncPrefs()};
+// Notification settings: kept on this device; the service worker reads them from its cache
+const NT_TOPICS=[["Deadlines coming up","opencalls-5fb2f4-deadlines"],["New calls","opencalls-5fb2f4-new"],["Calls that have closed","opencalls-5fb2f4-expired"]];
+let nt={on:false,deadlines:true,dlScope:"fav",newc:true,expired:false,exScope:"fav"};
+try{Object.assign(nt,JSON.parse(localStorage.getItem("oc-nt")||"{}"))}catch(e){}
+const canSW="serviceWorker" in navigator&&isSecureContext;
+const swReady=()=>canSW?navigator.serviceWorker.ready:Promise.reject();
+async function syncPrefs(){
+  try{localStorage.setItem("oc-nt",JSON.stringify(nt))}catch(e){}
+  if(!("caches" in window)||!canSW)return;
+  try{await (await caches.open("open-calls-state")).put("prefs",new Response(JSON.stringify({...nt,fav:[...fav]}),{headers:{"content-type":"application/json"}}))}catch(e){}
+}
+async function ntCheck(){
+  if(!nt.on||!("Notification" in window)||Notification.permission!=="granted")return;
+  try{await syncPrefs();const r=await swReady();(r.active||navigator.serviceWorker.controller)?.postMessage({type:"check"})}catch(e){}
+}
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function ntMsg(t){$("nt-msg").hidden=!t;$("nt-msg").textContent=t||""}
+function ntRender(){
+  const sup="Notification" in window&&canSW;
+  $("nt-on").checked=nt.on&&sup&&Notification.permission==="granted";
+  $("nt-dl").checked=nt.deadlines;$("nt-dls").value=nt.dlScope;$("nt-new").checked=nt.newc;$("nt-ex").checked=nt.expired;$("nt-exs").value=nt.exScope;
+  $("nt-set").disabled=!$("nt-on").checked;$("nt-test").hidden=!$("nt-on").checked;
+  $("nt-dls").disabled=!nt.deadlines;$("nt-exs").disabled=!nt.expired;
+  $("ntb").textContent=$("nt-on").checked?"🔔 Notifications on":"🔔 Notifications";
+  if(isIOS&&!standalone)ntMsg("On iPhone and iPad, add the app to your Home Screen first (Share → Add to Home Screen), open it from there, then turn notifications on here.");
+  else if(!sup)ntMsg("This browser can't show notifications from the app. Use the ntfy topics below instead.");
+  else if(Notification.permission==="denied")ntMsg("Notifications are blocked for this app. Allow them in your browser or phone settings, then come back here.");
+  else ntMsg("");
+}
+$("nt-topics").innerHTML=NT_TOPICS.map(([l,t])=>`<li>${esc(l)}: <a href="https://ntfy.sh/${t}" target="_blank" rel="noopener"><code>${t}</code></a></li>`).join("");
+$("ntb").addEventListener("click",()=>{ntRender();$("nt").showModal()});
+$("nt-x").addEventListener("click",()=>$("nt").close());
+$("nt").addEventListener("click",e=>{if(e.target===$("nt"))$("nt").close()});
+$("nt-on").addEventListener("change",async e=>{
+  if(!e.target.checked){nt.on=false;await syncPrefs();ntRender();return}
+  if(!("Notification" in window)||!canSW){ntRender();return}
+  let p=Notification.permission;
+  if(p==="default"){try{p=await Notification.requestPermission()}catch(err){p="denied"}}
+  nt.on=p==="granted";await syncPrefs();ntRender();
+  if(!nt.on)return;
+  try{const r=await swReady();if(r.periodicSync){try{const s=await navigator.permissions.query({name:"periodic-background-sync"});if(s.state==="granted")await r.periodicSync.register("oc-check",{minInterval:12*3600*1000})}catch(err){}}
+    r.active?.postMessage({type:"test"});r.active?.postMessage({type:"check"})}catch(err){}
+});
+$("nt-test").addEventListener("click",async()=>{try{(await swReady()).active?.postMessage({type:"test"})}catch(e){}});
+[["nt-dl","deadlines"],["nt-new","newc"],["nt-ex","expired"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{nt[k]=e.target.checked;syncPrefs();ntRender()}));
+[["nt-dls","dlScope"],["nt-exs","exScope"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{nt[k]=e.target.value;syncPrefs()}));
+window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#c-"))jump(location.hash.slice(3))});
+ntRender();
 try{store=JSON.parse(localStorage.getItem("oc-f")||"{}")}catch(e){}
 if(store.cat&&(store.cat==="all"||CATS[store.cat]))cat=store.cat;
 for(const k of ["free","ver","shno","favonly"])if(typeof store[k]==="boolean")$(k).checked=store[k];
@@ -185,7 +263,7 @@ async function checkUpdate(force){
     // A new day: reload the whole app so countdowns and expired calls are right
     if(dayKey(new Date())!==loadDay){location.reload();return}
     try{const h=await (await fetch("./?t="+Date.now(),{cache:"no-store"})).text();const m=h.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==myVer){location.reload();return}}catch(e){}
-    await load();
+    await load();ntCheck();
   }finally{busy=false}
 }
 $("rf").addEventListener("click",()=>checkUpdate(true));
@@ -194,8 +272,8 @@ window.addEventListener("pageshow",e=>{if(e.persisted)checkUpdate(true)});
 window.addEventListener("focus",()=>checkUpdate());
 window.addEventListener("online",()=>checkUpdate(true));
 setInterval(()=>{if(document.visibilityState==="visible")checkUpdate()},30*60*1000);
-load().then(()=>{if(location.hash.startsWith("#c-"))jump(location.hash.slice(3))});
-if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
+load().then(()=>{if(location.hash.startsWith("#c-"))jump(location.hash.slice(3));ntCheck()});
+if(canSW){try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>

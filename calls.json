@@ -1,29 +1,6 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "calls": [
-  {
-   "id": "are-2027",
-   "title": "ARE 2027 – Artistic Research Exhibition 'OFF GRID'",
-   "org": "VŠMU / FilmEU (SAR Conference, WIRE Summit)",
-   "place": "Bratislava, SK",
-   "cat": "inst",
-   "type": "Exhibition",
-   "deadline": "2026-12-13",
-   "award": "Exhibition 20 Apr to 5 May 2027; travel and lodging reimbursed up to EUR 300 per project",
-   "fee": "Free",
-   "eligibility": "Anyone with an artistic research practice; academic affiliation preferred, not required",
-   "status": "check",
-   "note": "Audiovisual or media-based works; unclear whether sound-only works qualify (ask are@filmeu.eu)",
-   "link": "https://www.ulusofona.pt/en/news/are-2027-open-call",
-   "added": "2026-12-11",
-   "details": {
-    "About": "Fourth international exhibition of artistic research from higher education, theme OFF GRID, at Nová tržnica in Bratislava.",
-    "What you can submit": "Audiovisual or media-based works from artistic research (single/multi-screen, VR, installation), max two years old; works in progress accepted if finished by April.",
-    "Requirements": "CV, abstract (max 400 words), preview link, technical description (max 120 words) with sketches.",
-    "How to apply": "Online form at tally.so/r/RG9JMl; questions to are@filmeu.eu.",
-    "Key dates": "Deadline 13 Dec 2026; acceptance in Jan 2027; exhibition 20 Apr to 5 May 2027."
-   }
-  },
   {
    "id": "antalla",
    "title": "Càirdeas / The Kinship Residency",
@@ -118,6 +95,52 @@
     "Requirements": "Composers 18 or older, any nationality or country of residence. Anonymous PDF score (title only) plus mandatory MIDI recording.",
     "How to apply": "Email to the orchestra manager (address on the call page) with PDF score, one-paragraph description, MIDI, date of birth, contacts and CV/bio.",
     "Key dates": "Scores due 15 Dec 2026; results by 15 Jan 2027; parts due 25 Jan 2027; concert 12 Mar 2027."
+   }
+  },
+  {
+   "id": "praelocutio-4",
+   "title": "praelocutio.exordium.prolusio IV – Residency for experimentalists, sound artists, makers and technologists",
+   "org": ".abeceda Institute",
+   "place": "Bled, SI",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2026-12-15",
+   "award": "Production and presentation at the 7th Bled Contemporary Music Week",
+   "fee": "EUR 600 participation fee (students EUR 500; collectives EUR 400 per member)",
+   "eligibility": "Individuals and collectives working with sound, performance and technology; no age or nationality limits stated",
+   "status": "ok",
+   "note": "Paid programme: no stipend, travel or accommodation mentioned",
+   "link": "https://www.praelocutio-exordium-prolusio.com/",
+   "added": "2026-12-14",
+   "details": {
+    "About": "Programme of four online seminars (Jan to Mar 2027) followed by an on-site residency in Bled, ending with public presentations at Bled Contemporary Music Week.",
+    "What you can submit": "A proposal and a portfolio.",
+    "Requirements": "Individuals or collectives across sound, performance and technology.",
+    "How to apply": "Via praelocutio-exordium-prolusio.com.",
+    "Key dates": "Deadline 15 Dec 2026; online seminars Jan to Mar 2027; residency and presentations in 2027 (Bled Contemporary Music Week)."
+   }
+  },
+  {
+   "id": "alba-comp-2027",
+   "title": "Alba Music Festival Composition Program 2027",
+   "org": "Alba Music Festival",
+   "place": "Alba, IT",
+   "cat": "comp",
+   "type": "Course / Academy",
+   "deadline": "2026-12-15",
+   "award": "New piece for Quartet ES, premiered and professionally recorded",
+   "fee": "Free to apply; tuition EUR 3,590 (limited financial aid)",
+   "eligibility": "Any age, nationality and career stage",
+   "status": "ok",
+   "note": "High tuition; ask about scholarships",
+   "link": "https://www.albacomposition.com/",
+   "added": "2026-12-14",
+   "details": {
+    "About": "Composition programme during the Alba Music Festival with workshops, masterclasses and private lessons.",
+    "What you can submit": "Portfolio and scores; participants then write a new piece for Quartet ES.",
+    "Requirements": "Open to composers of any age, nationality and career stage.",
+    "How to apply": "Online via albacomposition.com.",
+    "Key dates": "Deadline 15 Dec 2026; programme 22 to 31 May 2027."
    }
   },
   {

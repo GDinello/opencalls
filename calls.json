@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "calls": [
-  {
-   "id": "antalla",
-   "title": "Càirdeas / The Kinship Residency",
-   "org": "An Talla Solais",
-   "place": "Ullapool, UK",
-   "cat": "res",
-   "type": "Residency",
-   "deadline": "2026-12-14",
-   "award": "Funded residency + GBP 750 per week",
-   "fee": "Free",
-   "eligibility": "BIPOC artists",
-   "status": "no",
-   "reason": "BIPOC artists only",
-   "link": "https://www.antallasolais.org/opencall",
-   "added": "2026-12-09"
-  },
   {
    "id": "emaf-2027",
    "title": "EMAF 2027 – Installation / Expanded",
@@ -673,6 +657,29 @@
     "Requirements": "Born 1986 or later.",
     "How to apply": "Via MUVAC, EUR 30 fee.",
     "Key dates": "Premiere February 2028."
+   }
+  },
+  {
+   "id": "hh-kulturaustausch-h2-2027",
+   "title": "Internationaler Kulturaustausch – projects starting H2 2027",
+   "org": "Behörde für Kultur und Medien Hamburg",
+   "place": "Hamburg, DE",
+   "cat": "res",
+   "type": "Funding",
+   "deadline": "2027-03-15",
+   "award": "Project funding from an annual pot of about EUR 400,000",
+   "fee": "Free",
+   "eligibility": "See the funding guideline; priority to Hamburg artists working abroad and international artists in Hamburg",
+   "status": "ok",
+   "note": "Call the programme staff before applying",
+   "link": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-kultur-und-medien/themen/kulturfoerderung/kulturaustausch/internationaler-kulturaustausch-107898",
+   "added": "2026-12-15",
+   "details": {
+    "About": "City funding for artistic exchange projects between Hamburg and abroad.",
+    "What you can submit": "An international artistic project (e.g. a concert, installation or residency abroad, or with international guests in Hamburg) starting on or after 1 July 2027.",
+    "Requirements": "Eligibility per the Förderrichtlinie PDF on the page; project start = first day funds are spent.",
+    "How to apply": "Online via serviceportal.hamburg.de (service AFM-ELBFND), after a phone call with the responsible staff member.",
+    "Key dates": "Deadline 15 Mar 2027, 23:59 for projects starting from 1 Jul 2027."
    }
   },
   {

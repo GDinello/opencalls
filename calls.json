@@ -1,132 +1,6 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "calls": [
-  {
-   "id": "emaf-2027",
-   "title": "EMAF 2027 – Installation / Expanded",
-   "org": "European Media Art Festival",
-   "place": "Osnabrück, DE",
-   "cat": "inst",
-   "type": "Festival",
-   "deadline": "2026-12-15",
-   "deadlineNote": "Closes earlier if 2,200 entries arrive",
-   "award": "Showing in the exhibition or performance programme",
-   "fee": "Free",
-   "eligibility": "Works completed in 2026 or later; installations must relate to the 2027 theme (the archive)",
-   "status": "ok",
-   "link": "https://www.emaf.de",
-   "added": "2026-12-09",
-   "details": {
-    "About": "Annual festival for experimental film and media art; the 2027 edition focuses on the archive as a tool for knowledge, critique and alternative futures.",
-    "What you can submit": "Film (experimental, any length), Installation (installative, interactive, site-specific or sculptural media works), Expanded (performances, live events, workshops).",
-    "Requirements": "Works completed in 2026 or later; no premiere needed. Installations must relate to the festival theme.",
-    "How to apply": "Online submission platform linked from emaf.de."
-   }
-  },
-  {
-   "id": "creartbox-intl",
-   "title": "Call for Scores · International 2027/28",
-   "org": "CreArtBox",
-   "place": "New York, US",
-   "cat": "comp",
-   "type": "Call for scores",
-   "deadline": "2026-12-15",
-   "award": "Performance in the 2027/28 New York season",
-   "fee": "USD 20 (two works per form)",
-   "eligibility": "Any nationality, age and career stage; any instrumentation",
-   "status": "ok",
-   "link": "https://creartbox.nyc/calls/scores-international.html",
-   "added": "2026-12-09",
-   "details": {
-    "About": "New York presenter selecting scores for its 2027/28 concert season.",
-    "What you can submit": "Existing scores for any instrumentation; two works per application form.",
-    "How to apply": "Online form (tally.so) linked from the guidelines page."
-   }
-  },
-  {
-   "id": "creartbox-us",
-   "title": "Call for Scores · American 2027/28",
-   "org": "CreArtBox",
-   "place": "New York, US",
-   "cat": "comp",
-   "type": "Call for scores",
-   "deadline": "2026-12-15",
-   "award": "Performance in New York",
-   "fee": "USD 20",
-   "eligibility": "US citizens or long-term US residents",
-   "status": "no",
-   "reason": "US citizens or residents only. Use the International call instead",
-   "link": "https://creartbox.nyc/calls/scores-american.html",
-   "added": "2026-12-09"
-  },
-  {
-   "id": "pegasus-2027",
-   "title": "2nd International Call for Works",
-   "org": "Pegasus: The Orchestra",
-   "place": "US",
-   "cat": "comp",
-   "type": "Call for scores",
-   "deadline": "2026-12-15",
-   "award": "1st USD 1,000 + world premiere (12 Mar 2027) and audio/video recording; 2nd USD 500; 3rd USD 200",
-   "fee": "Free",
-   "eligibility": "Any nationality or residence, 18+",
-   "status": "ok",
-   "link": "https://secure.givelively.org/event/pegasus-the-orchestra-inc/pegasus-the-orchestra-2nd-international-call-for-works",
-   "added": "2026-12-10",
-   "details": {
-    "About": "Orchestra call for new works for its 2026-27 season; winner premiered on 12 March 2027.",
-    "What you can submit": "Orchestral work, 5 to 8 minutes, max 2.2.2.2 / 4.2.3.1 / timp, 2 perc / strings 6.6.5.5.3 (smaller accepted). Unpublished, unperformed, not commercially recorded, not prize-winning.",
-    "Requirements": "Composers 18 or older, any nationality or country of residence. Anonymous PDF score (title only) plus mandatory MIDI recording.",
-    "How to apply": "Email to the orchestra manager (address on the call page) with PDF score, one-paragraph description, MIDI, date of birth, contacts and CV/bio.",
-    "Key dates": "Scores due 15 Dec 2026; results by 15 Jan 2027; parts due 25 Jan 2027; concert 12 Mar 2027."
-   }
-  },
-  {
-   "id": "praelocutio-4",
-   "title": "praelocutio.exordium.prolusio IV – Residency for experimentalists, sound artists, makers and technologists",
-   "org": ".abeceda Institute",
-   "place": "Bled, SI",
-   "cat": "res",
-   "type": "Residency",
-   "deadline": "2026-12-15",
-   "award": "Production and presentation at the 7th Bled Contemporary Music Week",
-   "fee": "EUR 600 participation fee (students EUR 500; collectives EUR 400 per member)",
-   "eligibility": "Individuals and collectives working with sound, performance and technology; no age or nationality limits stated",
-   "status": "ok",
-   "note": "Paid programme: no stipend, travel or accommodation mentioned",
-   "link": "https://www.praelocutio-exordium-prolusio.com/",
-   "added": "2026-12-14",
-   "details": {
-    "About": "Programme of four online seminars (Jan to Mar 2027) followed by an on-site residency in Bled, ending with public presentations at Bled Contemporary Music Week.",
-    "What you can submit": "A proposal and a portfolio.",
-    "Requirements": "Individuals or collectives across sound, performance and technology.",
-    "How to apply": "Via praelocutio-exordium-prolusio.com.",
-    "Key dates": "Deadline 15 Dec 2026; online seminars Jan to Mar 2027; residency and presentations in 2027 (Bled Contemporary Music Week)."
-   }
-  },
-  {
-   "id": "alba-comp-2027",
-   "title": "Alba Music Festival Composition Program 2027",
-   "org": "Alba Music Festival",
-   "place": "Alba, IT",
-   "cat": "comp",
-   "type": "Course / Academy",
-   "deadline": "2026-12-15",
-   "award": "New piece for Quartet ES, premiered and professionally recorded",
-   "fee": "Free to apply; tuition EUR 3,590 (limited financial aid)",
-   "eligibility": "Any age, nationality and career stage",
-   "status": "ok",
-   "note": "High tuition; ask about scholarships",
-   "link": "https://www.albacomposition.com/",
-   "added": "2026-12-14",
-   "details": {
-    "About": "Composition programme during the Alba Music Festival with workshops, masterclasses and private lessons.",
-    "What you can submit": "Portfolio and scores; participants then write a new piece for Quartet ES.",
-    "Requirements": "Open to composers of any age, nationality and career stage.",
-    "How to apply": "Online via albacomposition.com.",
-    "Key dates": "Deadline 15 Dec 2026; programme 22 to 31 May 2027."
-   }
-  },
   {
    "id": "meshwork-2027",
    "title": "Meshwork 2027 – Festival of Visual Music",
@@ -571,6 +445,28 @@
    "reason": "Women-identified, non-binary and trans artists only",
    "link": "https://app.entrythingy.com/weadartists/prototyping-futures-of-making-water-data-and-living-systems/",
    "added": "2026-12-09"
+  },
+  {
+   "id": "orfeo-catala-6",
+   "title": "6th Orfeó Català International Choral Composition Competition",
+   "org": "Orfeó Català / Palau de la Música Catalana",
+   "place": "Barcelona, ES",
+   "cat": "comp",
+   "type": "Competition",
+   "deadline": "2027-01-31",
+   "award": "EUR 2,500 (mixed choir), EUR 1,000 (equal voices), EUR 1,000 (children's choir), EUR 500 Catalan-text mention",
+   "fee": "Free",
+   "eligibility": "No age or nationality limits",
+   "status": "ok",
+   "link": "https://www.palaumusica.cat/en/orfeo-catala-composition-contest_1338491",
+   "added": "2026-12-16",
+   "details": {
+    "About": "International competition for new choral works, sixth edition.",
+    "What you can submit": "A1 mixed choir (up to 12 min, 8 voices); A2 equal voices (up to 7 min, 4 voices); A3 children's choir (up to 5 min, 3 voices). A cappella or up to three instruments. Up to two works per category.",
+    "Requirements": "Original, unperformed and never awarded works. Score heading shows only title, pseudonym and category.",
+    "How to apply": "Online entry form per work, with PDF score (numbered pages), MIDI audio (MP3) or video, and biography.",
+    "Key dates": "Deadline 31 Jan 2027; winners announced summer 2027."
+   }
   },
   {
    "id": "musica-sacra-nova-2027",

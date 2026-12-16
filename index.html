@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open calls</title>
-<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, star favourites that stay saved on the device, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
-<meta name="app-version" content="2026-12-16.1">
+<meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations, web-based and media art, artistic research and residencies. Filter by category, eligibility and entry fee, star favourites that stay saved on the device, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
+<meta name="app-version" content="2026-12-16.2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -22,7 +22,7 @@
    COLOUR and TYPE: white ground, deep ink, one signal red for urgency; Archivo + Inter
    LAYOUT: title and counts, filters, then the programme list; "Not eligible" below */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#12161c,#e9edf2);--mut:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c34);--soft:light-dark(#f4f6f8,#171b21);--red:light-dark(#e0301e,#ff5a47);
---c-comp:light-dark(#2457d6,#6d97ff);--c-elec:light-dark(#0b8a78,#35c9b1);--c-inst:light-dark(#c8550a,#ff9147);--c-res:light-dark(#b0215a,#f0619a);--c-stage:light-dark(#5f6672,#a9b0bb)}
+--c-comp:light-dark(#2457d6,#6d97ff);--c-elec:light-dark(#0b8a78,#35c9b1);--c-inst:light-dark(#c8550a,#ff9147);--c-res:light-dark(#b0215a,#f0619a);--c-stage:light-dark(#5f6672,#a9b0bb);--c-web:light-dark(#7a3fc4,#b48cff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -131,7 +131,7 @@ dialog.nt::backdrop{background:rgba(0,0,0,.45)}
 <footer class="band"><div class="wrap">Collected from official websites and specialist listings. Always check the official call before applying.</div></footer>
 <script>
 {
-const CATS={comp:"Composition",elec:"Electroacoustic & audiovisual",inst:"Installations & media art",res:"Residencies & grants",stage:"Music theatre, film & media"};
+const CATS={comp:"Composition",elec:"Electroacoustic & audiovisual",inst:"Installations & media art",res:"Residencies & grants",stage:"Music theatre, film & media",web:"Web, digital art & research"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const parse=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};

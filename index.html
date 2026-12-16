@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open calls</title>
 <meta name="claude:search" content="A noticeboard of open calls for music composition, electroacoustic and audiovisual work, sound installations and residencies. Filter by category, eligibility and entry fee, star favourites that stay saved on the device, sorted by deadline, each with an expandable table of details and accepted work types. Similar to a calendar of competitions and calls for scores.">
-<meta name="app-version" content="2026-12-11.1">
+<meta name="app-version" content="2026-12-16.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -193,7 +193,7 @@ $("nt-test").addEventListener("click",async()=>{try{(await swReady()).active?.po
 window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#c-"))jump(location.hash.slice(3))});
 ntRender();
 try{store=JSON.parse(localStorage.getItem("oc-f")||"{}")}catch(e){}
-if(store.cat&&(store.cat==="all"||CATS[store.cat]))cat=store.cat;
+if(store.cat&&(store.cat==="all"||store.cat==="new"||CATS[store.cat]))cat=store.cat;
 for(const k of ["free","ver","shno","favonly"])if(typeof store[k]==="boolean")$(k).checked=store[k];
 const left=n=>n===0?"today":n===1?"tomorrow":`in ${n} days`;
 const dateTxt=s=>{const d=parse(s);return `${d.getDate()} ${MON[d.getMonth()]}`};
@@ -201,7 +201,8 @@ const hm=d=>d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
 function card(c,no){
   const n=days(c.deadline),d=parse(c.deadline);
   const flag=c.status==="check"?`<span class="flag">To check</span>`:"";
-  const isNew=!no&&c.added&&days(c.added)>-3?`<span class="flag" style="color:var(--c-elec)">New</span>`:"";
+  const aAge=c.added?-days(c.added):99;
+  const isNew=!no&&aAge<=3?`<span class="flag" style="color:var(--c-elec)">${aAge===0?"Added today":aAge===1?"Added yesterday":`Added ${dateTxt(c.added)}`}</span>`:"";
   return `<li class="item" id="c-${esc(c.id)}">
   <div class="when"><b>${dateTxt(c.deadline)}</b><span>${d.getFullYear()} · <span class="left ${n<=14?"hot":""}">${left(n)}</span></span>${c.deadlineNote?`<em>${esc(c.deadlineNote)}</em>`:""}</div>
   <div><div class="tags"><span class="cat" style="color:var(--c-${esc(c.cat)})">${esc(CATS[c.cat]||c.cat)}</span><span>${esc(c.type)}</span><span>${esc(c.place)}</span>${flag}${isNew}</div>
@@ -219,11 +220,13 @@ function dtab(c){
 const isFree=c=>/^free\b/i.test(c.fee||"")&&!/registration/i.test(c.fee||"");
 function visible(){
   const q=$("q").value.trim().toLowerCase(),free=$("free").checked,ver=$("ver").checked,fo=$("favonly").checked;
-  return data.filter(c=>c.status!=="no"&&(!fo||fav.has(c.id))&&(cat==="all"||c.cat===cat)&&(ver||c.status!=="check")&&(!free||isFree(c))&&(!q||[c.title,c.org,c.place,c.type,c.eligibility].join(" ").toLowerCase().includes(q)));
+  // "Recently added": calls added to the list in the last 7 days, newest addition first
+  const src=cat==="new"?data.filter(c=>c.added&&-days(c.added)<=6).sort((a,b)=>b.added.localeCompare(a.added)||a.deadline.localeCompare(b.deadline)):data;
+  return src.filter(c=>c.status!=="no"&&(!fo||fav.has(c.id))&&(cat==="all"||cat==="new"||c.cat===cat)&&(ver||c.status!=="check")&&(!free||isFree(c))&&(!q||[c.title,c.org,c.place,c.type,c.eligibility].join(" ").toLowerCase().includes(q)));
 }
 function render(){
   const v=visible();
-  $("list").innerHTML=v.length?v.map(c=>card(c,false)).join(""):`<li class="empty">${$("favonly").checked&&!fav.size?"No favourites yet. Tap ☆ on a call to save it.":"No calls match these filters."}</li>`;
+  $("list").innerHTML=v.length?v.map(c=>card(c,false)).join(""):`<li class="empty">${$("favonly").checked&&!fav.size?"No favourites yet. Tap ☆ on a call to save it.":cat==="new"?"No calls added in the last 7 days match these filters.":"No calls match these filters."}</li>`;
   const fs=$("favstat");if(fs)fs.textContent=data.filter(c=>c.status!=="no"&&fav.has(c.id)).length;
   const no=data.filter(c=>c.status==="no");
   $("nolist").innerHTML=no.length?no.map(c=>card(c,true)).join(""):`<li class="empty">None.</li>`;
@@ -232,7 +235,7 @@ function render(){
   try{localStorage.setItem("oc-f",JSON.stringify({cat,favonly:$("favonly").checked,free:$("free").checked,ver:$("ver").checked,shno:$("shno").checked}))}catch(e){}
 }
 function jump(id){const el=document.getElementById("c-"+id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
-$("cats").innerHTML=`<button class="chip" data-c="all">All</button>`+Object.entries(CATS).map(([k,l])=>`<button class="chip" data-c="${k}">${esc(l)}</button>`).join("");
+$("cats").innerHTML=`<button class="chip" data-c="all">All</button><button class="chip" data-c="new">🆕 Recently added</button>`+Object.entries(CATS).map(([k,l])=>`<button class="chip" data-c="${k}">${esc(l)}</button>`).join("");
 $("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;render()}});
 ["q","free","ver","shno","favonly"].forEach(id=>$(id).addEventListener("input",render));
 $("list").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);saveFav();

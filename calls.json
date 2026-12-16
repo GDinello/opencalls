@@ -167,6 +167,29 @@
    "added": "2026-12-10"
   },
   {
+   "id": "forum-wallis-2027",
+   "title": "Ars Electronica Forum Wallis 2027 – XII Call for Acousmatic Works",
+   "org": "Forum Wallis / UMS'nJIP",
+   "place": "Münster (VS), CH",
+   "cat": "elec",
+   "type": "Call for works",
+   "deadline": "2026-12-31",
+   "deadlineNote": "10:00 UTC",
+   "award": "Concert performance at Forum Wallis (June 2027), free accommodation, certificate",
+   "fee": "Free",
+   "eligibility": "No age or style limits; works selected in past editions not eligible",
+   "status": "ok",
+   "link": "https://forumwallis.ch/fw27-callforacousmaticworks.pdf",
+   "added": "2026-12-16",
+   "details": {
+    "About": "Swiss contemporary music festival in June 2027 at MEbU (Münster Earport), programme curated with Simone Conforti (IRCAM).",
+    "What you can submit": "Up to 2 fixed-media (acousmatic/electroacoustic) works, 2 to 16 channels, any length (around 10 minutes encouraged).",
+    "Requirements": "No age or style limits. Works selected in earlier editions are excluded; earlier selected composers may send new works.",
+    "How to apply": "Email calls@forumwallis.ch, subject 'ARS ELECTRONICA 2027', with a listening link and one PDF per piece (bio max 200 words, title and description, contacts, link valid until 1 Aug 2027), named FW27_Call_LastName_FirstName_Title.",
+    "Key dates": "Deadline 31 Dec 2026, 10:00 UTC; festival June 2027; only selected composers are notified."
+   }
+  },
+  {
    "id": "jugend-komponiert",
    "title": "Bundeswettbewerb Jugend komponiert",
    "org": "Jeunesses Musicales Deutschland",
@@ -285,6 +308,30 @@
    "reason": "Requires main residence in Berlin",
    "link": "https://service.berlin.de/dienstleistung/354931/",
    "added": "2026-12-09"
+  },
+  {
+   "id": "solitude-web-23",
+   "title": "Web Residencies No. 23 – 'WHAT IF …? Manuals for Uncertain Times'",
+   "org": "Akademie Schloss Solitude & C-LAB Taipei",
+   "place": "Online",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2027-01-15",
+   "deadlineNote": "14:00 CET; no support 23 Dec to 10 Jan",
+   "award": "EUR 2,400 grant for an 8-week online residency (8 projects selected)",
+   "fee": "Free",
+   "eligibility": "Artists of all disciplines working with web-based or digital practice; no age limit",
+   "status": "check",
+   "note": "Web-based projects; sound works fit only if conceived for the web",
+   "link": "https://www.akademie-solitude.de/de/postproject/web-residencies/calls-2026/what-if-manuals-for-uncertain-times/",
+   "added": "2026-12-16",
+   "details": {
+    "About": "Online residency curated by HUANG Yi-Hsuan: alternative 'manuals' (knowledge, tools, shared practices) for communication and collective action when digital infrastructures fail.",
+    "What you can submit": "A web-based project proposal; artists of all disciplines are welcome as long as the work is web-based.",
+    "Requirements": "No age limit, free to apply.",
+    "How to apply": "Via the Solitude application portal (application.akademie-solitude.de); questions to webresidencies@akademie-solitude.de.",
+    "Key dates": "Deadline 15 Jan 2027, 14:00 CET; residency 25 Feb to 25 Apr 2027."
+   }
   },
   {
    "id": "dokfest-musikpreis",

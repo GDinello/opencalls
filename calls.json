@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "calls": [
   {
    "id": "meshwork-2027",
@@ -23,6 +23,22 @@
     "How to apply": "Via FilmFreeway.",
     "Key dates": "Extended deadline 20 Dec 2026; notifications 11 Jan 2027; festival 25 to 28 Feb 2027."
    }
+  },
+  {
+   "id": "villa-karo-pm-2027",
+   "title": "Peer Mentoring in Music and Visual Art 2027",
+   "org": "Villa Karo",
+   "place": "Grand-Popo, BJ",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2026-12-20",
+   "award": "8-week free residency + EUR 1,200 travel grant",
+   "fee": "Free",
+   "eligibility": "Early-career artists based in Finland (Swedish-speaking) or in West Africa (English-speaking)",
+   "status": "no",
+   "reason": "Only for artists based in Finland or West Africa",
+   "link": "https://apply.villakaro.org/apply/pm-sv",
+   "added": "2026-12-17"
   },
   {
    "id": "narva-fellowship-2027",
@@ -190,6 +206,29 @@
    }
   },
   {
+   "id": "video-mapping-awards-2027",
+   "title": "Video Mapping Awards 2027",
+   "org": "Rencontres Audiovisuelles / Video Mapping Festival #10",
+   "place": "Lille, FR",
+   "cat": "inst",
+   "type": "Competition",
+   "deadline": "2027-01-04",
+   "award": "Honorary prizes incl. Best Sound Design; selected works get lodging in Lille, travel contribution and IBSIC accreditation",
+   "fee": "Free",
+   "eligibility": "Creators or producers of a video mapping work publicly shown in 2026, max 30 minutes",
+   "status": "ok",
+   "note": "Needs an existing video mapping work shown in 2026",
+   "link": "https://videomappingfestival.com/en/video-mapping-festival-2027-call-for-entries/",
+   "added": "2026-12-17",
+   "details": {
+    "About": "Awards for the best video mapping works shown in 2026, presented at Video Mapping Festival #10 in Lille on 10 Apr 2027.",
+    "What you can submit": "A video mapping work (projection onto one or more volumes), max 30 minutes, shown publicly in 2026. Categories: Grand Prize, Best Sound Design, Innovation, Emerging Artist, Best Immersive Work.",
+    "Requirements": "Simple screen projections and light installations don't qualify. Emerging Artist: under 3 years of video mapping and max 3 professional works.",
+    "How to apply": "Online via videomappingfestival.com.",
+    "Key dates": "Deadline 4 Jan 2027; IBSIC conference 8 to 10 Apr; ceremony 10 Apr 2027."
+   }
+  },
+  {
    "id": "jugend-komponiert",
    "title": "Bundeswettbewerb Jugend komponiert",
    "org": "Jeunesses Musicales Deutschland",
@@ -293,6 +332,29 @@
    }
   },
   {
+   "id": "ortung-15",
+   "title": "Ortung 15 – Schwabach Art Prize",
+   "org": "Stadt Schwabach",
+   "place": "Schwabach, DE",
+   "cat": "inst",
+   "type": "Competition",
+   "deadline": "2027-01-11",
+   "award": "Art Prize EUR 6,000 / 3,000; audience prizes EUR 3,000 / 2,000 / 1,000; EUR 1,000 expenses for the 20 selected",
+   "fee": "Free",
+   "eligibility": "Individual artists and collectives; installation (incl. video) and computer artists are named",
+   "status": "ok",
+   "note": "Sound installations not named explicitly; theme 'Inspired by gold'",
+   "link": "https://www.schwabach.de/images/referate/Kulturamt/ortung/ortung_15/ortung_15_Call_online_final.pdf",
+   "added": "2026-12-17",
+   "details": {
+    "About": "Art biennale in Schwabach's town centre, August 2027, theme 'Inspired by gold'.",
+    "What you can submit": "An application for a site-specific work in the town centre; installation, video, architectural and computer-based work are accepted.",
+    "Requirements": "Individuals or collectives. 20 entries are selected and must attend a colloquium on 6 Mar 2027, then submit a concept by 5 Apr 2027.",
+    "How to apply": "See the call PDF on schwabach.de (English and German versions).",
+    "Key dates": "Deadline 11 Jan 2027; colloquium 6 Mar; concepts due 5 Apr; biennale 7 to 22 Aug 2027."
+   }
+  },
+  {
    "id": "berlin-stip",
    "title": "Arbeits- und Recherchestipendien Neue Musik / Klangkunst 2027",
    "org": "Senatsverwaltung für Kultur Berlin",
@@ -369,6 +431,29 @@
    "reason": "Canadian artists or residents of Canada only",
    "link": "https://montreal.mutek.org/en/news/call-for-projects-2027",
    "added": "2026-12-09"
+  },
+  {
+   "id": "dyski-sound-maps-res",
+   "title": "Sound Maps Residency with Tom Whitwell",
+   "org": "Dyski",
+   "place": "Port Navas, Cornwall, UK",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2027-01-24",
+   "award": "Fully funded week-long residency (travel and production)",
+   "fee": "Free",
+   "eligibility": "18+; musicians and sound artists of any level",
+   "status": "ok",
+   "note": "Remote 'Duets' project also open until 3 Jan 2027 (free)",
+   "link": "https://dyski.co/Sound-Maps-Residency",
+   "added": "2026-12-17",
+   "details": {
+    "About": "In-person residency on the Helford River led by Tom Whitwell (Music Thing Modular), part of Dyski's Sound Maps programme.",
+    "What you can submit": "An application for the residency. The related 'Duets' project pairs two people in different places to make a piece from a graphic score.",
+    "Requirements": "18 or older; no residence requirement stated.",
+    "How to apply": "Via dyski.co/Sound-Maps-Residency.",
+    "Key dates": "Duets sign-up by 3 Jan 2027; residency deadline 24 Jan 2027; residency 17 to 22 Apr 2027."
+   }
   },
   {
    "id": "vianova-orch",

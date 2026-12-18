@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "calls": [
   {
    "id": "meshwork-2027",
@@ -597,6 +597,51 @@
     "Requirements": "Original, unperformed and never awarded works. Score heading shows only title, pseudonym and category.",
     "How to apply": "Online entry form per work, with PDF score (numbered pages), MIDI audio (MP3) or video, and biography.",
     "Key dates": "Deadline 31 Jan 2027; winners announced summer 2027."
+   }
+  },
+  {
+   "id": "recreate-europe-2027",
+   "title": "Re:Create Europe Residencies 2027 – 'Recovery from War and Aggression'",
+   "org": "European Alliance of Academies",
+   "place": "Burgas, BG / Kraków, PL",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2027-01-31",
+   "award": "Accommodation, travel, per diems and production support",
+   "fee": "Free",
+   "eligibility": "Emerging artists and cultural practitioners with about 1 to 5 years of professional experience; citizens or permanent residents of a Creative Europe country",
+   "status": "check",
+   "note": "Check the 1-5 years experience requirement; cross-disciplinary, music not named",
+   "link": "https://allianceofacademies.eu/open-calls/",
+   "added": "2026-12-18",
+   "details": {
+    "About": "Residencies at the intersection of arts, culture and activism, on recovery from war and aggression.",
+    "What you can submit": "A residency application; cross-disciplinary practices welcome.",
+    "Requirements": "About 1 to 5 years of professional experience; Creative Europe citizenship or permanent residence.",
+    "How to apply": "Via allianceofacademies.eu/open-calls.",
+    "Key dates": "Deadline 31 Jan 2027; Kraków 31 Mar to 30 Apr 2027; Burgas in April, September or October 2027."
+   }
+  },
+  {
+   "id": "invisible-cartographies-2027",
+   "title": "Invisible Cartographies 2027 – Residency on Neurodivergence and the Sensory Experience of Space",
+   "org": "Invisible Cartographies (EU project)",
+   "place": "Belgrade, RS",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2027-02-01",
+   "award": "EUR 1,200 fee, accommodation, travel up to EUR 500, materials up to EUR 300",
+   "fee": "Free",
+   "eligibility": "Individual artists and collectives; no nationality or residence limits stated",
+   "status": "ok",
+   "link": "https://www.invisiblecartographies.eu/apply/belgrade-2027",
+   "added": "2026-12-18",
+   "details": {
+    "About": "Six-week residency in Zemun (Belgrade) on neurodivergent perspectives on sensory experience, accessibility and navigation of space, with a school and two museums.",
+    "What you can submit": "Any medium; written, audio or video applications are assessed equally.",
+    "Requirements": "Open to individual artists and collectives.",
+    "How to apply": "Online at invisiblecartographies.eu/apply/belgrade-2027.",
+    "Key dates": "Deadline 1 Feb 2027; residency 15 Mar to 23 Apr 2027."
    }
   },
   {

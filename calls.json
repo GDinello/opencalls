@@ -1,45 +1,6 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-23",
  "calls": [
-  {
-   "id": "meshwork-2027",
-   "title": "Meshwork 2027 – Festival of Visual Music",
-   "org": "Meshwork / Carnegie Mellon University",
-   "place": "Pittsburgh, US",
-   "cat": "inst",
-   "type": "Festival",
-   "deadline": "2026-12-20",
-   "deadlineNote": "Extended deadline (last fee tier)",
-   "award": "Screening or presentation at the festival",
-   "fee": "USD 45 (extended tier)",
-   "eligibility": "Works completed in the last five years",
-   "status": "ok",
-   "link": "https://filmfreeway.com/Meshwork-Festival",
-   "added": "2026-12-11",
-   "details": {
-    "About": "Festival of visual music at Carnegie Mellon University, 25 to 28 Feb 2027.",
-    "What you can submit": "Screenings: experimental film, video, animation, audiovisual compositions with electronic sound. Expanded Media: installation, expanded cinema, live AV performance, multi-screen, interactive or computational media.",
-    "Requirements": "Works completed within five years before the festival.",
-    "How to apply": "Via FilmFreeway.",
-    "Key dates": "Extended deadline 20 Dec 2026; notifications 11 Jan 2027; festival 25 to 28 Feb 2027."
-   }
-  },
-  {
-   "id": "villa-karo-pm-2027",
-   "title": "Peer Mentoring in Music and Visual Art 2027",
-   "org": "Villa Karo",
-   "place": "Grand-Popo, BJ",
-   "cat": "res",
-   "type": "Residency",
-   "deadline": "2026-12-20",
-   "award": "8-week free residency + EUR 1,200 travel grant",
-   "fee": "Free",
-   "eligibility": "Early-career artists based in Finland (Swedish-speaking) or in West Africa (English-speaking)",
-   "status": "no",
-   "reason": "Only for artists based in Finland or West Africa",
-   "link": "https://apply.villakaro.org/apply/pm-sv",
-   "added": "2026-12-17"
-  },
   {
    "id": "narva-fellowship-2027",
    "title": "Artistic Research Fellowship 2027",
@@ -60,6 +21,29 @@
     "Requirements": "Individual artists, local or international. Must be in Narva 1 May to 30 June 2027.",
     "How to apply": "Via the open call page on nart.ee.",
     "Key dates": "Deadline 28 Dec 2026; residency 1 May to 30 Jun 2027; final exhibition 2029."
+   }
+  },
+  {
+   "id": "binario-2027",
+   "title": "Binário 2027 – Performative media art commission",
+   "org": "gnration / Teatro das Figuras",
+   "place": "Braga & Faro, PT",
+   "cat": "inst",
+   "type": "Commission / Residency",
+   "deadline": "2026-12-29",
+   "award": "EUR 10,000 (+VAT) covering fees, travel, accommodation and production",
+   "fee": "Free",
+   "eligibility": "Individual artists or emerging collectives who have created and publicly presented 1 to 4 works",
+   "status": "check",
+   "note": "Only for artists with 1 to 4 works presented so far",
+   "link": "https://teatrodasfiguras.pt/teatro/iniciativas-e-projetos/binario",
+   "added": "2026-12-23",
+   "details": {
+    "About": "Open call for a new performative or hybrid (performance/installation) media art work using sound, light, moving image, digital or computational technologies, premiered in 2027.",
+    "What you can submit": "Proposal description and justification, budget and schedule.",
+    "Requirements": "Individual artists or emerging collectives with 1 to 4 publicly presented works; in-person activities only; no other funding from Braga, Faro or Faz Cultura for the same project.",
+    "How to apply": "Via teatrodasfiguras.pt (Binário page).",
+    "Key dates": "Deadline 29 Dec 2026; residency at gnration 31 May to 8 Jun 2027; Braga premiere 9 Oct 2027; technical residency 18-19 Jan 2028; Faro 20 Jan 2028."
    }
   },
   {
@@ -355,6 +339,28 @@
    }
   },
   {
+   "id": "kucku-res-2027",
+   "title": "Kucku Residence 2027–28 'Kucku Sapiens'",
+   "org": "Kucku",
+   "place": "Loviisa, FI",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2027-01-11",
+   "award": "EUR 800/month artist fee, EUR 200 materials, up to EUR 400 travel, accommodation",
+   "fee": "Free",
+   "eligibility": "Artists from Finland and abroad, individuals or collectives, all disciplines",
+   "status": "ok",
+   "link": "https://kucku.fi/english/kucku-residence-open-call-2027-2028/",
+   "added": "2026-12-23",
+   "details": {
+    "About": "Residencies of 1 to 3 months in Loviisa on the theme 'Kucku Sapiens' (hand- or body-made work and ideas); outcomes may feature in the Kucku Festival biennial in autumn 2028.",
+    "What you can submit": "An open-ended residency proposal in any discipline; local community workshops encouraged.",
+    "Requirements": "Open to artists from anywhere; no finished project plan required.",
+    "How to apply": "Via kucku.fi.",
+    "Key dates": "Deadline 11 Jan 2027; residencies between 1 Mar 2027 and 30 Sep 2028."
+   }
+  },
+  {
    "id": "berlin-stip",
    "title": "Arbeits- und Recherchestipendien Neue Musik / Klangkunst 2027",
    "org": "Senatsverwaltung für Kultur Berlin",
@@ -392,6 +398,28 @@
     "Requirements": "No age limit, free to apply.",
     "How to apply": "Via the Solitude application portal (application.akademie-solitude.de); questions to webresidencies@akademie-solitude.de.",
     "Key dates": "Deadline 15 Jan 2027, 14:00 CET; residency 25 Feb to 25 Apr 2027."
+   }
+  },
+  {
+   "id": "eu-come-2027",
+   "title": "EU-COM-E – Call for Participatory Art Projects",
+   "org": "EU-COM-E (European Circular Online Museum)",
+   "place": "DE / FR / IT",
+   "cat": "web",
+   "type": "Residency",
+   "deadline": "2027-01-20",
+   "award": "Open Arts Experience: travel, meals and lodging (EUR 1,000-2,000) + up to EUR 600 production",
+   "fee": "Free",
+   "eligibility": "Anyone 18+, individuals or collectives",
+   "status": "ok",
+   "link": "https://circularmuseum.eu",
+   "added": "2026-12-23",
+   "details": {
+    "About": "Participatory art projects on transforming places, connecting stories and building communities, realised with local communities in Germany, France or Italy.",
+    "What you can submit": "An initial online proposal for a participatory project (cross-disciplinary).",
+    "Requirements": "18 or older; 18 shortlisted applicants get coaching, 3 winners realise their project.",
+    "How to apply": "Via circularmuseum.eu.",
+    "Key dates": "Deadline 20 Jan 2027."
    }
   },
   {
@@ -642,6 +670,28 @@
     "Requirements": "Open to individual artists and collectives.",
     "How to apply": "Online at invisiblecartographies.eu/apply/belgrade-2027.",
     "Key dates": "Deadline 1 Feb 2027; residency 15 Mar to 23 Apr 2027."
+   }
+  },
+  {
+   "id": "supersonique-2027",
+   "title": "Supersonique 2027 – Call for Works",
+   "org": "Festival Supersonique (Dedans Dehors)",
+   "place": "Marseille, FR",
+   "cat": "elec",
+   "type": "Call for works",
+   "deadline": "2027-02-14",
+   "award": "Presentation on acousmonium or ambisonic system",
+   "fee": "Unclear (check the call)",
+   "eligibility": "International, no age limit, anonymous jury; one work per composer",
+   "status": "ok",
+   "link": "https://festivalsupersonique.fr/supersonique-2027-appel-a-oeuvres-call-for-works/",
+   "added": "2026-12-23",
+   "details": {
+    "About": "Acousmatic festival in Marseille presenting fixed-media works on acousmonium and ambisonic systems.",
+    "What you can submit": "One fixed-media work, new or existing: stereo, multichannel (max 25 min) or ambisonic (max 15 min).",
+    "Requirements": "No age limit; works rejected in earlier editions are not accepted.",
+    "How to apply": "Via festivalsupersonique.fr.",
+    "Key dates": "Deadline 14 Feb 2027."
    }
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "calls": [
   {
    "id": "narva-fellowship-2027",
@@ -187,6 +187,29 @@
     "Requirements": "No age or style limits. Works selected in earlier editions are excluded; earlier selected composers may send new works.",
     "How to apply": "Email calls@forumwallis.ch, subject 'ARS ELECTRONICA 2027', with a listening link and one PDF per piece (bio max 200 words, title and description, contacts, link valid until 1 Aug 2027), named FW27_Call_LastName_FirstName_Title.",
     "Key dates": "Deadline 31 Dec 2026, 10:00 UTC; festival June 2027; only selected composers are notified."
+   }
+  },
+  {
+   "id": "ipv-trombone-2027",
+   "title": "Composition commission for the IPV Solo Competition 2027 (tenor & bass trombone)",
+   "org": "Internationale Posaunenvereinigung (IPV)",
+   "place": "DE",
+   "cat": "comp",
+   "type": "Competition",
+   "deadline": "2026-12-31",
+   "deadlineNote": "Postal submission",
+   "award": "EUR 500 per selected piece + publication in the IPV Trombone Collection",
+   "fee": "Free",
+   "eligibility": "No age or nationality limits stated",
+   "status": "ok",
+   "link": "https://ipvnews.de/wp-content/uploads/2026/06/Auftrag-Kompositionswettbewerb-2027-zweisprachig.pdf",
+   "added": "2026-12-27",
+   "details": {
+    "About": "Call for two new unaccompanied pieces to be used as set works in the IPV trombone solo competition 2027.",
+    "What you can submit": "A contemporary solo piece for tenor trombone and/or one for bass trombone, about 5 minutes, using various playing techniques, suitable for students.",
+    "Requirements": "Anonymous solo part marked with a code word, plus a short introduction to the work.",
+    "How to apply": "By post to IPV e.V., An der Warthe 3, 38271 Baddeckenstedt, subject 'Komposition für Solowettbewerb 2027', with a sealed envelope (same code word) holding contacts and a short bio.",
+    "Key dates": "Deadline 31 Dec 2026."
    }
   },
   {

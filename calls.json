@@ -1,28 +1,6 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "calls": [
-  {
-   "id": "narva-fellowship-2027",
-   "title": "Artistic Research Fellowship 2027",
-   "org": "Narva Art Residency (NART) & Tallinn University",
-   "place": "Narva, EE",
-   "cat": "res",
-   "type": "Residency",
-   "deadline": "2026-12-28",
-   "award": "EUR 1,500 grant + up to EUR 1,000 production + up to EUR 500 travel, free accommodation",
-   "fee": "Free",
-   "eligibility": "Individual artists, local and international, any discipline incl. music and sound",
-   "status": "ok",
-   "link": "https://www.nart.ee/en/open-call-tallinn-university-artistic-research-fellowship-at-nart/",
-   "added": "2026-12-10",
-   "details": {
-    "About": "Two-month funded fellowship to develop a site-specific participatory project with Tallinn University researchers on commoning securities, green practices and livelihoods.",
-    "What you can submit": "Proposal for a performance, installation, screen piece, walk, workshop or public display; music and sound are eligible.",
-    "Requirements": "Individual artists, local or international. Must be in Narva 1 May to 30 June 2027.",
-    "How to apply": "Via the open call page on nart.ee.",
-    "Key dates": "Deadline 28 Dec 2026; residency 1 May to 30 Jun 2027; final exhibition 2029."
-   }
-  },
   {
    "id": "binario-2027",
    "title": "Binário 2027 – Performative media art commission",
@@ -422,6 +400,22 @@
     "How to apply": "Via the Solitude application portal (application.akademie-solitude.de); questions to webresidencies@akademie-solitude.de.",
     "Key dates": "Deadline 15 Jan 2027, 14:00 CET; residency 25 Feb to 25 Apr 2027."
    }
+  },
+  {
+   "id": "biennale-college-musica-2027",
+   "title": "Biennale College Musica 2027",
+   "org": "La Biennale di Venezia",
+   "place": "Venice, IT",
+   "cat": "res",
+   "type": "Residency",
+   "deadline": "2027-01-17",
+   "award": "EUR 2,000 per participant + up to EUR 10,000 production, travel and lodging; premiere at Biennale Musica 2027",
+   "fee": "EUR 80 per person if selected",
+   "eligibility": "Collectives of 2-3 artists, each over 18 and under 30",
+   "status": "no",
+   "reason": "Age limit: all members must be under 30",
+   "link": "https://www.labiennale.org/en/music/2027/biennale-college-musica-2027-call",
+   "added": "2026-12-29"
   },
   {
    "id": "eu-come-2027",

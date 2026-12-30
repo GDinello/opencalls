@@ -1,29 +1,6 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "calls": [
-  {
-   "id": "binario-2027",
-   "title": "Binário 2027 – Performative media art commission",
-   "org": "gnration / Teatro das Figuras",
-   "place": "Braga & Faro, PT",
-   "cat": "inst",
-   "type": "Commission / Residency",
-   "deadline": "2026-12-29",
-   "award": "EUR 10,000 (+VAT) covering fees, travel, accommodation and production",
-   "fee": "Free",
-   "eligibility": "Individual artists or emerging collectives who have created and publicly presented 1 to 4 works",
-   "status": "check",
-   "note": "Only for artists with 1 to 4 works presented so far",
-   "link": "https://teatrodasfiguras.pt/teatro/iniciativas-e-projetos/binario",
-   "added": "2026-12-23",
-   "details": {
-    "About": "Open call for a new performative or hybrid (performance/installation) media art work using sound, light, moving image, digital or computational technologies, premiered in 2027.",
-    "What you can submit": "Proposal description and justification, budget and schedule.",
-    "Requirements": "Individual artists or emerging collectives with 1 to 4 publicly presented works; in-person activities only; no other funding from Braga, Faro or Faz Cultura for the same project.",
-    "How to apply": "Via teatrodasfiguras.pt (Binário page).",
-    "Key dates": "Deadline 29 Dec 2026; residency at gnration 31 May to 8 Jun 2027; Braga premiere 9 Oct 2027; technical residency 18-19 Jan 2028; Faro 20 Jan 2028."
-   }
-  },
   {
    "id": "nycemf-2027",
    "title": "NYCEMF 2027 – Call for works",
@@ -687,6 +664,51 @@
     "Requirements": "Open to individual artists and collectives.",
     "How to apply": "Online at invisiblecartographies.eu/apply/belgrade-2027.",
     "Key dates": "Deadline 1 Feb 2027; residency 15 Mar to 23 Apr 2027."
+   }
+  },
+  {
+   "id": "ems27-works",
+   "title": "EMS27 Beijing – Call for Works 'The Nature of Electroacoustic Music'",
+   "org": "Electroacoustic Music Studies Network (EMS)",
+   "place": "Beijing, CN",
+   "cat": "elec",
+   "type": "Call for works",
+   "deadline": "2027-02-01",
+   "award": "Performance in the EMS27 conference concerts (June 2027)",
+   "fee": "Free",
+   "eligibility": "One work per applicant; works from the last five years preferred; in-person attendance required",
+   "status": "ok",
+   "note": "Selected artists must travel to Beijing",
+   "link": "http://www.ems-network.org/ems27/Works.html",
+   "added": "2026-12-30",
+   "details": {
+    "About": "Concerts of the 2027 Electroacoustic Music Studies conference in Beijing.",
+    "What you can submit": "One fixed-media work as WAV, stereo or up to 8 channels, preferably 10 minutes or shorter, with programme note, technical note and bio.",
+    "Requirements": "Works from the last five years preferred; selected composers must attend and present their work.",
+    "How to apply": "See ems-network.org/ems27/Works.html.",
+    "Key dates": "Deadline 1 Feb 2027; concerts June 2027."
+   }
+  },
+  {
+   "id": "ubimus-2027",
+   "title": "UbiMus 2027 – International Symposium on Ubiquitous Music",
+   "org": "UbiMus",
+   "place": "Brazil / hybrid",
+   "cat": "web",
+   "type": "Call for works",
+   "deadline": "2027-02-08",
+   "award": "Presentation at the symposium (onsite or remote)",
+   "fee": "Free (registration free)",
+   "eligibility": "Open; papers peer-reviewed anonymously",
+   "status": "ok",
+   "link": "https://ubimus2027.codigo.xyz/",
+   "added": "2026-12-30",
+   "details": {
+    "About": "Hybrid symposium on everyday, networked music-making with small devices and accessible tools, 10-11 May 2027.",
+    "What you can submit": "Artistic works (pieces under 10 minutes, installations, performances), papers or workshops.",
+    "Requirements": "Papers anonymised for peer review; remote participation possible.",
+    "How to apply": "Via ubimus2027.codigo.xyz.",
+    "Key dates": "Deadline 8 Feb 2027; symposium 10-11 May 2027."
    }
   },
   {

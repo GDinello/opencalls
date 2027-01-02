@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "calls": [
   {
    "id": "video-mapping-awards-2027",
@@ -22,6 +22,73 @@
     "Requirements": "Simple screen projections and light installations don't qualify. Emerging Artist: under 3 years of video mapping and max 3 professional works.",
     "How to apply": "Online via videomappingfestival.com.",
     "Key dates": "Deadline 4 Jan 2027; IBSIC conference 8 to 10 Apr; ceremony 10 Apr 2027."
+   }
+  },
+  {
+   "id": "lowell-co-2027",
+   "title": "Lowell Chamber Orchestra – 2027 Call for Scores",
+   "org": "Lowell Chamber Orchestra",
+   "place": "Lowell, US",
+   "cat": "comp",
+   "type": "Call for scores",
+   "deadline": "2027-01-04",
+   "award": "USD 1,500 + performance",
+   "fee": "Free",
+   "eligibility": "Any nationality and age",
+   "status": "ok",
+   "link": "https://www.musicalchairs.info/goto-url?section=cp&id=6397",
+   "added": "2027-01-02",
+   "details": {
+    "About": "Annual international call for scores of the Lowell Chamber Orchestra.",
+    "What you can submit": "A chamber orchestra work (see the call for instrumentation and length).",
+    "Requirements": "Composers of any nationality and age.",
+    "How to apply": "Via the link on musicalchairs.info / the orchestra's website.",
+    "Key dates": "Deadline 4 Jan 2027."
+   }
+  },
+  {
+   "id": "june-in-buffalo-2027",
+   "title": "June in Buffalo 2027 – Composer Application",
+   "org": "University at Buffalo, Center for 21st Century Music",
+   "place": "Buffalo, US",
+   "cat": "comp",
+   "type": "Course / Academy",
+   "deadline": "2027-01-04",
+   "award": "Festival participation with seminars, lessons and performance of a work",
+   "fee": "USD 25 application fee",
+   "eligibility": "See the application page (emerging composers)",
+   "status": "check",
+   "note": "Check eligibility and festival fees",
+   "link": "https://arts-sciences.buffalo.edu/music/21st-century/june-in-buffalo/apply.html",
+   "added": "2027-01-02",
+   "details": {
+    "About": "Summer festival and conference for emerging composers with resident ensembles.",
+    "What you can submit": "Application with scores and recordings.",
+    "Requirements": "See the application page.",
+    "How to apply": "Online via the University at Buffalo page.",
+    "Key dates": "Deadline 4 Jan 2027; festival in June 2027."
+   }
+  },
+  {
+   "id": "locrian-2027",
+   "title": "The Locrian Chamber Players – Call for Scores",
+   "org": "The Locrian Chamber Players",
+   "place": "New York, US",
+   "cat": "comp",
+   "type": "Call for scores",
+   "deadline": "2027-01-05",
+   "award": "Performance",
+   "fee": "Free",
+   "eligibility": "All composers, any age or nationality; works from 2017 onward",
+   "status": "ok",
+   "link": "https://www.musicalchairs.info/goto-url?section=cp&id=6527",
+   "added": "2027-01-02",
+   "details": {
+    "About": "Call for recent chamber works from a New York new-music ensemble.",
+    "What you can submit": "A work from 2017 or later for any combination of flute, violin, viola, cello, piano, harp and mezzo-soprano.",
+    "Requirements": "No age or nationality limits.",
+    "How to apply": "Via the link on musicalchairs.info.",
+    "Key dates": "Deadline 5 Jan 2027."
    }
   },
   {
@@ -59,6 +126,51 @@
     "What you can submit": "Electroacoustic and sound art works for stereo headphones, with or without visuals; experimental video or animation where sound matters; documentation of staged works; filmed performances or music videos.",
     "Requirements": "Max 30 minutes (shorter preferred); existing works welcome. Not eligible: composition documentation or acoustic studio recordings for albums.",
     "How to apply": "Online form on the call page."
+   }
+  },
+  {
+   "id": "ravinia-bridge-2027",
+   "title": "Ravinia Festival Bridge Composition Competition 2027",
+   "org": "Ravinia Festival",
+   "place": "Highland Park, US",
+   "cat": "comp",
+   "type": "Competition",
+   "deadline": "2027-01-08",
+   "award": "USD 7,500",
+   "fee": "Free",
+   "eligibility": "Emerging composers from around the world",
+   "status": "check",
+   "note": "Check the definition of 'emerging'",
+   "link": "https://app.getacceptd.com/raviniafestival",
+   "added": "2027-01-02",
+   "details": {
+    "About": "Competition for emerging composers run by the Ravinia Festival.",
+    "What you can submit": "See the call on Acceptd.",
+    "Requirements": "Emerging composers worldwide; check the exact criteria.",
+    "How to apply": "Via Acceptd (app.getacceptd.com/raviniafestival).",
+    "Key dates": "Deadline 8 Jan 2027."
+   }
+  },
+  {
+   "id": "celebris-6",
+   "title": "Celebris Ensemble – 6th Annual Composition Competition",
+   "org": "Celebris Ensemble",
+   "place": "US",
+   "cat": "comp",
+   "type": "Competition",
+   "deadline": "2027-01-09",
+   "award": "Performance by the ensemble (see call)",
+   "fee": "USD 15",
+   "eligibility": "Emerging choral composers; no age, geographic or background limits",
+   "status": "ok",
+   "link": "https://www.celebris.org/composition-competition.html",
+   "added": "2027-01-02",
+   "details": {
+    "About": "Annual competition for new choral music.",
+    "What you can submit": "A choral work (see the call for voicing and text rules).",
+    "Requirements": "No age, geographic or background limits.",
+    "How to apply": "Via celebris.org.",
+    "Key dates": "Deadline 9 Jan 2027."
    }
   },
   {
@@ -537,6 +649,29 @@
     "Requirements": "Works from the last five years preferred; selected composers must attend and present their work.",
     "How to apply": "See ems-network.org/ems27/Works.html.",
     "Key dates": "Deadline 1 Feb 2027; concerts June 2027."
+   }
+  },
+  {
+   "id": "mgmc-2027",
+   "title": "MGMC 2027 – Call for Scores and Electronics",
+   "org": "Midwest Graduate Music Consortium",
+   "place": "US",
+   "cat": "elec",
+   "type": "Call for scores",
+   "deadline": "2027-02-02",
+   "award": "Performance by Fonema Consort (10 Apr 2027)",
+   "fee": "Free",
+   "eligibility": "Not stated on the listing (likely graduate students)",
+   "status": "check",
+   "note": "Probably limited to graduate students; check",
+   "link": "https://scorefol.io/opportunities?id=dtufxuj4cb0wr3ycc6p1usu2",
+   "added": "2027-01-02",
+   "details": {
+    "About": "Call for scores, including works with electronics, for the Midwest Graduate Music Consortium conference.",
+    "What you can submit": "A work for Fonema Consort, with or without electronics.",
+    "Requirements": "Check eligibility on the call.",
+    "How to apply": "Via scorefol.io.",
+    "Key dates": "Deadline 2 Feb 2027; performance 10 Apr 2027."
    }
   },
   {
